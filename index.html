@@ -90,10 +90,12 @@ function setVista(x) {
 let S = { movs: [], fijos: [], deleted: [], viv: vivDefecto() };
 function vivDefecto() { return { madrid: { u: 0 }, donostia: { u: 0, agua_basura_junto: true } }; }
 const BANCOS = { "0073": "Openbank", "0182": "BBVA", "0049": "Santander", "2100": "CaixaBank", "0081": "Sabadell",
-  "2095": "Kutxabank", "1465": "ING", "0128": "Bankinter", "2085": "Ibercaja", "0487": "Banco Mare Nostrum", "2103": "Unicaja", "0030": "Santander" };
+  "2095": "Kutxabank", "1465": "ING", "0128": "Bankinter", "2085": "Ibercaja", "0487": "Banco Mare Nostrum", "2103": "Unicaja", "0030": "Santander", "1586": "Trade Republic" };
+const CONCEPTOS_PAGO = [["alquiler", "Alquiler"], ["ibi", "IBI"], ["comunidad", "Comunidad"], ["caldera", "Caldera"], ["seguro", "Seguro hogar"], ["basuras_imp", "Impuesto de basuras"]];
 function entidadDeCuenta(c) {
   const t = String(c || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
   if (/^ES\d{22}$/.test(t)) return BANCOS[t.substr(4, 4)] || "";
+  if (/^DE\d{20}$/.test(t) && t.substr(4, 8) === "10012345") return "Trade Republic";
   return "";
 }
 function limpiaViv(v) {
@@ -104,8 +106,8 @@ function limpiaViv(v) {
     if (x.renov_seguro && !x.cobro_seguro) x.cobro_seguro = x.renov_seguro;
     if (x.pago_ibi && !x.cobro_ibi) x.cobro_ibi = x.pago_ibi;
     delete x.renov_seguro; delete x.pago_ibi;
-    if (!x.ent_v1) { ["alquiler", "ibi", "comunidad", "caldera", "seguro", "basuras_imp"].forEach(c => {
-      if (!x["ent_" + c] && x["cta_" + c]) { const e = entidadDeCuenta(x["cta_" + c]); if (e) x["ent_" + c] = e; } }); x.ent_v1 = 1; } });
+    if (!x.ent_v2) { CONCEPTOS_PAGO.forEach(c => {
+      if (!x["ent_" + c[0]] && x["cta_" + c[0]]) { const e = entidadDeCuenta(x["cta_" + c[0]]); if (e) x["ent_" + c[0]] = e; } }); x.ent_v2 = 1; } });
   return d;
 }
 let U = {
@@ -740,13 +742,7 @@ const FICHA_SECC = [
       { k: "ent_caldera", l: "Caldera · entidad", h: 1 }, { k: "cobro_caldera", l: "Fecha de cobro", h: 1 },
       { k: "ent_seguro", l: "Seguro hogar · entidad", h: 1 }, { k: "cobro_seguro", l: "Fecha de cobro", h: 1 },
       { k: "ent_basuras_imp", l: "Impuesto de basuras · entidad", h: 1 }, { k: "cobro_basuras_imp", l: "Fecha de cobro", h: 1 } ] } ] },
-  { id: "cuentas", t: "Cuentas", g: [
-    { t: "Números de cuenta", items: [ { k: "cta_alquiler", l: "Alquiler · donde lo recibes", a: 1, c: 1 },
-      { k: "cta_ibi", l: "IBI", a: 1, c: 1 },
-      { k: "cta_comunidad", l: "Comunidad", a: 1, c: 1 },
-      { k: "cta_caldera", l: "Caldera", a: 1, c: 1 },
-      { k: "cta_seguro", l: "Seguro hogar", a: 1, c: 1 },
-      { k: "cta_basuras_imp", l: "Impuesto de basuras", a: 1, c: 1 } ] } ] }
+  { id: "cuentas", t: "Cuentas", especial: "cuentas" }
 ];
 const DOC_SLOTS = [["contrato", "Contrato"], ["anexo", "Último anexo"]];
 function cuentasUsadas() {
@@ -826,6 +822,29 @@ function docHTML(p, slot, lab) {
   return '<div class="vdoc"><div class="vdoc-h"><span class="vdoc-i">PDF</span><div class="vdoc-t"><b>' + lab + (m.l ? ' · ' + esc(m.l) : '') + '</b>' +
     '<small>' + (m.n ? esc(m.n) : 'Sin documento') + '</small></div>' + fecha + '</div><div class="vdoc-a">' + acc + '</div></div>';
 }
+const normCta = (c) => String(c || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+function cuentasHTML(p) {
+  const d = S.viv[p] || {}, grupos = [], sin = [];
+  CONCEPTOS_PAGO.forEach(([k, l]) => {
+    const v = d["cta_" + k];
+    if (!v) { sin.push(l); return; }
+    const n = normCta(v); let g = grupos.find(x => x.n === n);
+    if (!g) { g = { n, v, ks: [], ls: [], ent: entidadDeCuenta(v) || d["ent_" + k] || "" }; grupos.push(g); }
+    g.ks.push(k); g.ls.push(l);
+  });
+  let h = '<div class="vgrupo"><div class="vg-t">Tus cuentas (' + grupos.length + ')</div>';
+  if (!grupos.length) h += '<div class="vnota">Aún no hay cuentas. Asígnalas abajo.</div>';
+  grupos.forEach((g, i) => {
+    h += '<div class="vcta"><div class="vcta-h"><b>' + esc(g.ent || "Cuenta " + (i + 1)) + '</b><small>' + esc(g.ls.join(" · ")) + '</small></div>' +
+      '<div class="vin"><input class="vf vctaU" data-p="' + p + '" data-ks="' + g.ks.join(",") + '" value="' + esc(g.v) + '" autocomplete="off" spellcheck="false">' +
+      '<button class="vcopy" data-act="vcta-copy" data-v="' + esc(g.v) + '" aria-label="Copiar">' + ICO.copiar + '</button></div></div>';
+  });
+  const ab = (U.vopen || []).indexOf("cuentas-asig") >= 0;
+  h += '</div><button class="vadd" data-act="vsec" data-s="cuentas-asig">' + (ab ? '▴ Ocultar' : '▾ Cambiar') + ' qué cuenta usa cada pago</button>';
+  if (ab) h += '<div class="vgrupo">' + (sin.length ? '<div class="vnota">Sin cuenta: ' + esc(sin.join(", ")) + '</div>' : '') +
+    '<div class="vgrid">' + CONCEPTOS_PAGO.map(([k, l]) => campoHTML(p, { k: "cta_" + k, l: l, a: 1 })).join("") + '</div></div>';
+  return h;
+}
 function inquilinosHTML(p) {
   const d = S.viv[p] || {}, l = Array.isArray(d.inq) ? d.inq : [];
   let h = '<div class="vgrupo"><div class="vg-t">Contrato y anexos</div>' + DOC_SLOTS.map(s => docHTML(p, s[0], s[1])).join("") + '</div>';
@@ -853,7 +872,8 @@ function fichaHTML(p) {
     h += '<div class="vacc' + (ab ? ' open' : '') + '"><button class="vacc-h" data-act="vsec" data-s="' + sec.id + '"><span>' + sec.t + '</span><i class="chev' + (ab ? ' open' : '') + '">▾</i></button>';
     if (ab) {
       h += '<div class="vacc-b">';
-      if (sec.especial) h += inquilinosHTML(p);
+      if (sec.especial === "cuentas") h += cuentasHTML(p);
+      else if (sec.especial) h += inquilinosHTML(p);
       else sec.g.forEach(g => {
         if (g.oculta && d[g.oculta]) return;
         h += '<div class="vgrupo"><div class="vg-t">' + ((g.tj && d.agua_basura_junto) ? g.tj : g.t) + '</div>' +
@@ -884,12 +904,18 @@ document.addEventListener("input", function (ev) {
   if (!t || !t.classList || !t.classList.contains("vf")) return;
   const p = t.dataset.p;
   if (!S.viv[p]) S.viv[p] = { u: 0 };
+  if (t.classList.contains("vctaU")) {
+    t.dataset.ks.split(",").forEach(k => { S.viv[p]["cta_" + k] = t.value.trim(); });
+    S.viv[p].u = Date.now(); clearTimeout(_vT); _vT = setTimeout(save, 500); return;
+  }
   if (t.classList.contains("vi")) {
     const i = +t.dataset.i, l = Array.isArray(S.viv[p].inq) ? S.viv[p].inq : (S.viv[p].inq = []);
     if (!l[i]) l[i] = { n: "", d: "" };
     l[i] = Object.assign({}, l[i], { [t.dataset.f]: t.value.trim() });
   } else {
     S.viv[p][t.dataset.k] = t.type === "checkbox" ? t.checked : t.value.trim();
+    const mk = /^cta_(.+)$/.exec(t.dataset.k);
+    if (mk && !S.viv[p]["ent_" + mk[1]]) { const e = entidadDeCuenta(t.value); if (e) S.viv[p]["ent_" + mk[1]] = e; }
   }
   S.viv[p].u = Date.now();
   clearTimeout(_vT); _vT = setTimeout(save, 500);
@@ -908,6 +934,7 @@ function accionVivienda(act, ds) {
     case "vdni-ver": { const x = (S.viv[p].inq || [])[+ds.i] || {}; verDoc(p, "", dniKey(p, x.d)); return true; }
     case "vdni-subir": { const x = (S.viv[p].inq || [])[+ds.i] || {}; if (!x.d) { toast("Escribe antes el DNI"); return true; } subirDoc(p, "", dniKey(p, x.d)); return true; }
     case "vdni-quitar": { const x = (S.viv[p].inq || [])[+ds.i] || {}; if (confirm("¿Quitar el documento del DNI?")) docDel(dniKey(p, x.d)).then(() => { refrescarDocs(); repaint(); toast("Documento quitado"); }); return true; }
+    case "vcta-copy": { const v = ds.v || ""; navigator.clipboard.writeText(v).then(() => toast("Copiado"), () => copiar(v)); return true; }
     case "vinq-copy": { const x = (S.viv[p].inq || [])[+ds.i] || {}; if (!x.d) { toast("Ese DNI está vacío"); return true; } navigator.clipboard.writeText(x.d).then(() => toast("Copiado"), () => copiar(x.d)); return true; }
   }
   return false;
@@ -1287,6 +1314,9 @@ button{background:none;border:none;cursor:pointer;}
 .vacc-h .chev.open{transform:rotate(180deg);color:var(--b);}
 .vacc-b{padding:0 0 8px;}
 .vacc-b .vgrupo:first-child{border-top:none;padding-top:0;}
+.vcta{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px 6px;margin:8px 0;}
+.vcta-h{display:flex;flex-direction:column;gap:1px;margin-bottom:2px;}
+.vcta-h b{font-size:14.5px;} .vcta-h small{font-size:11.5px;color:var(--muted);}
 .vdni-doc{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
 .vadd{margin:10px 0 6px;width:100%;padding:10px;border-radius:11px;border:1px dashed var(--border);background:transparent;
   color:var(--b);font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;}
@@ -2592,7 +2622,7 @@ function act(a, ds) {
     case "pmenu": pmenu(!(el("pmenu") && el("pmenu").classList.contains("open"))); break;
     case "pmenu-close": pmenu(false); break;
     case "vcopy": copiarDato(ds.p, ds.k); break;
-    case "vsec": case "vprop": case "vdoc-ver": case "vdoc-subir": case "vdoc-quitar": case "vinq-add": case "vinq-del": case "vinq-copy": case "vdni-ver": case "vdni-subir": case "vdni-quitar": accionVivienda(a, ds); break;
+    case "vsec": case "vprop": case "vdoc-ver": case "vdoc-subir": case "vdoc-quitar": case "vinq-add": case "vinq-del": case "vinq-copy": case "vdni-ver": case "vdni-subir": case "vdni-quitar": case "vcta-copy": accionVivienda(a, ds); break;
     case "copiar-enlace": copiar("https://pietor12-spec.github.io/alquileres/"); break;
     case "colM": U.colM = ds.c === "total" ? "total" : "anyo"; saveLocal(); repaint(); break;
     case "colM-toggle": U.colM = U.colM === "total" ? "anyo" : "total"; saveLocal(); repaint(); break;
