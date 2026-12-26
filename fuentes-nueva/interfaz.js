@@ -45,7 +45,7 @@ function initApp() {
       (MOBILE ? '<button class="bt2" data-act="ir" data-s="cuentas">Cuentas</button>' : '') + '</div>' +
       '</div></div></div></div></section>';
     if (st.G.types.length) h += '<section class="esc" data-esc="gastos"><div class="fijo-e"><div class="txt" id="gtxt" style="' + (MOBILE ? '' : (U.prop === "todas" ? 'width:min(25vw,380px)' : 'width:min(33vw,480px)')) + '">' +
-      '<div class="tarj clara"><div class="lead g-lab">Gastos</div><h2 class="titular g-anyo">' + (tot ? 'Total' : anyo) + '</h2><div class="g-cifra">' + money0(gas) + '</div></div></div>' +
+      '<h2 class="titular g-anyo">' + (tot ? 'Total' : 'Año ' + anyo) + '</h2><div class="lead g-lab">Gastos</div><div class="g-cifra">' + money0(gas) + '</div></div>' +
       '<div id="marcas" style="position:absolute;inset:0"><svg class="hilos"></svg><div id="gleg" class="gleg"></div></div></div></section>';
     h += '<section class="esc" data-esc="meses"><div class="fijo-e noct"><div class="txt"><div class="tarj osc"><div class="lead m-lab">Ingresos</div><h2 class="titular m-mes" id="mes-t">Enero</h2>' +
       '<div class="mesdat" id="mes-d"></div></div></div><div class="tira">' +

@@ -510,3 +510,27 @@ body[data-prop=todas][data-mom=meses] #esce{translate:0 -11lvh}
 }
 body .s-hero .tarj .balance,body[data-prop] .s-hero .tarj .balance{font-size:clamp(36px,3.3vw,56px);margin:0}
 @media(max-width:760px){body .s-hero .tarj .balance,body[data-prop] .s-hero .tarj .balance{font-size:min(11vw,46px)}}
+
+/* ══ v11: tarjetas algo mayores, más a la derecha y más transparentes; gastos sin tarjeta ══ */
+.tarj.clara,.tarj.osc{width:clamp(320px,25vw,400px);height:clamp(208px,27vh,254px)}
+.tarj.clara{background:rgba(255,255,255,.36)}
+.tarj.osc{background:rgba(120,140,215,.1)}
+.tarj .lead,.m-lab{font-size:clamp(16px,1.35vw,21px)}
+.titular.m-mes,body .s-hero .tarj .balance,body[data-prop] .s-hero .tarj .balance{font-size:clamp(40px,3.8vw,64px)}
+.s-hero .tarj.clara .par b,.tarj.osc .mesdat b{font-size:clamp(20px,1.75vw,27px)}
+.s-hero .tarj.clara .par div,.tarj.osc .mesdat div{font-size:13.5px}
+@media(min-width:761px){
+  .s-hero .txt,.esc[data-esc=meses] .txt{left:calc(var(--lado) + 3.5vw)}
+  .esc[data-esc=gastos] .txt{left:calc(var(--lado) + 3.5vw)}
+  .gleg{left:calc(var(--lado) + 3.5vw)}
+}
+/* gastos: «Año 2026» grande, debajo «Gastos» y la cifra */
+.titular.g-anyo{font-size:clamp(54px,5.6vw,96px);color:var(--text);margin:0;white-space:nowrap}
+.esc[data-esc=gastos] .g-lab{color:var(--muted);font-size:clamp(20px,1.8vw,28px);margin-top:16px}
+.g-cifra{font-size:clamp(44px,4.4vw,74px);color:var(--red);margin-top:2px}
+@media(max-width:760px){
+  .tarj.clara,.tarj.osc,.s-hero .tarj.clara{height:182px}
+  .titular.m-mes,body .s-hero .tarj .balance,body[data-prop] .s-hero .tarj .balance{font-size:min(12vw,50px)}
+  .s-hero .tarj.clara .par b,.tarj.osc .mesdat b{font-size:21px}
+  .titular.g-anyo{font-size:min(14vw,58px)}.esc[data-esc=gastos] .g-lab{font-size:19px;margin-top:8px}.g-cifra{font-size:min(12vw,50px)}
+}
