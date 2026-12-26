@@ -424,3 +424,37 @@ body[data-mom=meses] #cielo{background:#0E1638}
   /* al deslizar con el dedo se para en cada parte */
   html.encaje{scroll-snap-type:y mandatory}
 }
+/* ══ v8: la misma tarjeta oscura en resumen, gastos y mes a mes ══ */
+.tarj.osc{background:rgba(9,14,36,.58);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:26px;padding:18px 26px 22px;box-shadow:0 18px 50px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;display:inline-block;pointer-events:auto}
+.s-hero .tarj.osc,body.osc .s-hero .tarj.osc,body[data-prop=todas].osc .s-hero .tarj.osc{color:#fff}
+.s-hero .tarj.osc .par div,body.osc .s-hero .tarj.osc .par div,body[data-prop=todas].osc .s-hero .tarj.osc .par div{color:#C6CFEC}
+.s-hero .tarj.osc .par .ing b,body.osc .s-hero .tarj.osc .par .ing b,body[data-prop=todas].osc .s-hero .tarj.osc .par .ing b{color:#7DEBB4}
+.s-hero .tarj.osc .par .gas b,body.osc .s-hero .tarj.osc .par .gas b,body[data-prop=todas].osc .s-hero .tarj.osc .par .gas b{color:#FFA3A9}
+.s-hero .tarj.osc .balance{color:#fff}
+.s-hero .tarj.osc .bt2,body.osc .s-hero .tarj.osc .bt2,body[data-prop=todas].osc .s-hero .tarj.osc .bt2{color:#fff;background:transparent}
+.s-hero .tarj.osc .par{border-top-color:rgba(255,255,255,.16)}
+.s-hero .tarj.osc .anav-b{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);color:#fff}
+body.osc #velo,body[data-mom=hero] #velo{opacity:.3}
+body[data-prop=todas].osc #velo{background:none}
+/* gastos: «Gastos», el año grande y la cifra en rojo */
+.esc[data-esc=gastos] .txt{width:auto !important}
+.g-lab{color:#C6CFEC;font-size:clamp(22px,2vw,30px)}
+.titular.g-anyo{font-size:clamp(40px,5vw,84px);margin-top:2px;color:#fff}
+.g-cifra{font:600 clamp(34px,3.4vw,56px)/1.1 var(--tit);letter-spacing:-.035em;color:#FF8A93;margin-top:12px;white-space:nowrap;font-variant-numeric:lining-nums}
+.gleg span{color:var(--cob);font-weight:600}.gleg .cab-l span{color:inherit}
+/* mes a mes: el balance en azul */
+.mesdat .bal b{color:#8FB0FF}
+@media(min-width:761px){
+  body[data-prop=madrid] .esc[data-esc=meses] .txt,body[data-prop=donostia] .esc[data-esc=meses] .txt{top:30vh}
+}
+/* cuentas: títulos y leyendas centrados */
+.hoja .chart-head{justify-content:center !important;position:relative;text-align:center}
+.hoja .chart-head .yearnav{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.mes-cifras,.ga-ley{justify-content:center}
+@media(max-width:760px){
+  .s-hero .tarj.osc{display:block;padding:14px 18px 16px;border-radius:24px}
+  .esc[data-esc=gastos] .txt{top:calc(var(--sat) + 80px)}
+  .esc[data-esc=gastos] .tarj.osc{display:block;padding:12px 18px 16px}
+  .titular.g-anyo{font-size:min(11vw,46px)}.g-lab{font-size:19px}.g-cifra{font-size:min(10vw,42px);margin-top:6px}
+  .hoja .chart-head .yearnav{position:static;transform:none;margin-left:auto}.hoja .chart-head:has(.yearnav){justify-content:space-between !important}
+}

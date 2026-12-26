@@ -1,5 +1,5 @@
 from PIL import Image,ImageFilter,ImageEnhance; import json,os,glob,shutil
-AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; S=AQUI+'dibujos/'; O=AQUI+'../nueva/img4/'; shutil.rmtree(O,ignore_errors=True); os.makedirs(O); D={'v':{},'c':{},'x':{}}
+AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; S=AQUI+'dibujos/'; O=AQUI+'../nueva/img5/'; shutil.rmtree(O,ignore_errors=True); os.makedirs(O); D={'v':{},'c':{},'x':{}}
 for p in ['todas','madrid','donostia']:
     for f in ['pc','movil']:
         for m in ['d','n1','n0']: Image.open(f'{S}{p}-{f}-{m}.png').convert('RGB').save(f'{O}{p}-{f}-{m}.webp',quality=82 if m=='d' else 78,method=6)

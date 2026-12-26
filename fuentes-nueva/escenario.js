@@ -7,7 +7,7 @@
    ══════════════════════════════════════════════════════════════ */
 const Escena = (function () {
   const DIM = /*DATOS*/;
-  const RUTA = "img4/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const RUTA = "img5/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const NS = "http://www.w3.org/2000/svg", TAM = { pc: [2240, 1260], movil: [1080, 2340] };
   const raiz = nuevo("div"); raiz.id = "esce";
   raiz.innerHTML = '<div class="cua dia"><img alt=""><img alt=""><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><div class="des"></div><div class="cua noc"><canvas></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><div id="abi"></div>';
@@ -60,7 +60,7 @@ const Escena = (function () {
       tipos.forEach((t, i) => { const f = nuevo("div"); f.append(nuevo("span", "", t)); casas.forEach(c => { const g = D3.gastos.find(x => x.t === t && x.casa === c); f.append(nuevo("b", "", g ? g.v : "–")); }); ley.append(f); }); }
     /* cajas */
     const vh = cj.clientHeight || innerHeight, R = 1300 / 900, caja = {}; let alto, y0, cx;
-    if (nm) { const arriba = 150, abajo = vh - ley.offsetHeight - 104; alto = Math.min(abajo - arriba, AN * (una ? 1.02 : .66) * R); y0 = arriba + (abajo - arriba - alto) / 2; cx = una ? [.5] : [.27, .73]; }
+    if (nm) { const gt = document.getElementById("gtxt"), arriba = gt ? Math.max(150, gt.offsetTop + gt.offsetHeight + 12) : 150, abajo = vh - ley.offsetHeight - 104; alto = Math.min(abajo - arriba, AN * (una ? 1.02 : .66) * R); y0 = arriba + (abajo - arriba - alto) / 2; cx = una ? [.5] : [.27, .73]; }
     else { alto = Math.min(vh * .86, AN * (una ? .40 : .285) * R); y0 = (vh - alto) / 2 + 26; cx = una ? [.68] : [.545, .79]; }
     if (abi.dataset.c !== casas.join()) { abi.dataset.c = casas.join(); abi.innerHTML = ""; casas.forEach(k => { const b = nuevo("div", "bloq"); DIM.x[k].l.forEach((q, i) => { const m = nuevo("img"); m.alt = ""; m.decoding = "async"; m.src = RUTA + "x-" + k + "-" + (i + 1) + ".webp"; m.style.cssText = "left:" + q[0] + "%;top:" + q[1] + "%;width:" + q[2] + "%;height:" + q[3] + "%"; b.append(m); }); abi.append(b); }); }
     casas.forEach((k, i) => { const w = alto / R, x = cx[i] * AN - w / 2, b = abi.children[i]; caja[k] = [x, y0, w, alto]; b.style.cssText = "left:" + x.toFixed(1) + "px;top:" + y0.toFixed(1) + "px;width:" + w.toFixed(1) + "px;height:" + alto.toFixed(1) + "px"; [...b.children].forEach((m, j) => m.style.setProperty("--dy", (DIM.x[k].l[j][4] * alto / 100).toFixed(1) + "px")); });

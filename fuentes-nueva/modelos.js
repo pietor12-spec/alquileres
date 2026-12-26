@@ -210,18 +210,10 @@ const Escena = (function () {
     sem = 41; const B = []; for (let z = -12; z > -112; z -= 6.4) for (let x = -88; x < 70; x += 6.2) { if (Math.abs(x - RX) < 9.4) continue; if (x < -11 && z > -62 && x > -46) continue; if (z > -17 && Math.abs(x) < 8) continue; const h = 2.6 + rnd() * 3.2 + (z < -60 ? rnd() * 3 : 0); B.push([4.9 + rnd() * .7, h, 4.8, x + rnd() * .6, z]); }
     B.forEach(b => { s.pon("c" + (1 + Math.floor(rnd() * 4)), bloque(...b)); s.pon(rnd() < .4 ? "teja" : "hormigon", caja(b[0] + .16, .12, b[2] + .16, b[3], b[1], b[4])); if (rnd() < .5) s.pon("bordillo", caja(1.3, .5, 1.3, b[3] + .5, b[1] + .1, b[4])); });
     FM.raiz.add(s.fin());
-    /* Santiago Bernabéu: cuadrado redondeado, piel de lamas de acero que se abomba, franja de luz y cubierta de anillos */
-    const b = grupo(), H = 6.0, rx = 8.7, rz = 7.3, N = 4.4, pf = t => .93 + .1 * Math.sin(Math.PI * Math.min(1, t * 1.05)) + .02 * t;
-    b.pon("grafito", planta([[0, rx * .86, rz * .86, N], [.95, rx * .86, rz * .86, N]], 72, 1, 1, false));
-    b.pon("nucleo", planta([[.6, rx * .9, rz * .9, N], [H * .5, rx * .98, rz * .98, N], [H, rx * .93, rz * .93, N]], 80, 20, 1, false));
-    const NL = 30; for (let j = 0; j < NL; j++) { const y = .95 + j * (H - 1.0) / NL, h = (H - 1.0) / NL * .62, a = pf(y / H), c = pf((y + h) / H) + .006, g = planta([[y, rx * a, rz * a, N], [y + h, rx * c, rz * c, N]], 120, 1, 1, false), p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + .07 * Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 2 + j * .35)); b.pon("acero", g); }
-    b.pon("luz", planta([[H - .02, rx * .935, rz * .935, N], [H + .2, rx * .925, rz * .925, N]], 80, 1, 1, false));
-    for (let j = 0; j < 9; j++) { const t0 = j / 9, t1 = (j + .78) / 9, f = t => 1 - t * .55, y = t => H + .2 + .55 * Math.sin(t * Math.PI / 2) ** .7;
-      b.pon(j % 3 === 2 ? "txuri" : "acero", planta([[y(t0), rx * .93 * f(t0), rz * .93 * f(t0), N], [y(t1), rx * .93 * f(t1), rz * .93 * f(t1), N]], 80, 1, 1, false)); }
-    b.pon("txuri", planta([[H + .73, rx * .41, rz * .38, 5], [H + .75, rx * .4, rz * .37, 5]], 60));
-    { const c = document.createElement("canvas"); c.width = 2048; c.height = 160; const x = c.getContext("2d"); x.fillStyle = "#2A303C"; x.font = "700 118px Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ESTADIO SANTIAGO BERNABÉU", 1024, 84);
-      const t = new T.CanvasTexture(c); t.anisotropy = 8; const L = new T.Mesh(new T.PlaneGeometry(9.2, .78), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); L.position.set(0, H * .6, rz * 1.06 + .12); L.name = "letrero"; b.g.add(L); }
+    /* Santiago Bernabéu: lamas de acero onduladas y cubierta */
+    const b = grupo(), H = 6.2, rx = 8.2, rz = 6.6, N = 3.1, pf = t => 1 + .075 * Math.sin(t * Math.PI * .95) - .05 * t; b.pon("nucleo", planta([[0, rx * .95, rz * .95, N], [H * .5, rx * .99, rz * .99, N], [H * .97, rx * .9, rz * .9, N]], 72, 20, 1, false));
+    for (let j = 0; j < 15; j++) { const y = .35 + j * (H - .5) / 15, h = (H - .5) / 15 * .7, a = pf(y / H), c = pf((y + h) / H) + .012, g = planta([[y, rx * a, rz * a, N], [y + h, rx * c, rz * c, N]], 96, 1, 1, false), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + .13 * Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 3 + 1)); b.pon("acero", g); }
+    b.pon("txuri", planta([[H - .05, rx * .97, rz * .97, N], [H + .28, rx * .93, rz * .93, N], [H + .34, rx * .86, rz * .84, N], [H + .2, rx * .52, rz * .5, 4]], 72, 1, 1, false)); b.pon("pradera", planta([[H * .5, .1, .1, 4], [H * .5, .1, .1, 4]], 8)); [-1, 1].forEach(k => [-1, 1].forEach(q => b.pon("acero", planta([[0, 1.15, 1.15, 2], [H * .98, 1.0, 1.0, 2]], 24).translate(k * rx * .83, 0, q * rz * .83))));
     FM.lm.estadio = b.fin(); 
     /* torres KIO */
     const kio = grupo(), hk = 10; [-1, 1].forEach(k => { const L = -k * hk * .268, X0 = k * 5.2; kio.pon("torreO", inclina(uvMundo(new T.BoxGeometry(2.7, hk, 2.7, 1, 12, 1).translate(0, hk / 2, 0), .24), L, hk).translate(X0, 0, 0)); [-1.36, 1.36].forEach(q => kio.pon("acero", inclina(caja(.12, hk, .12, q, 0, 1.38), L, hk).translate(X0, 0, 0))); kio.pon("rojizo", inclina(caja(.16, hk, .06, 0, 0, 1.39), L, hk).translate(X0, 0, 0)); kio.pon("acero", caja(2.9, .16, 2.9, X0 + L, hk, 0)); });

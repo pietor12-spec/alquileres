@@ -39,13 +39,13 @@ function initApp() {
     const act = fijosOf(U.prop).filter(f => f.active);
     const max = Math.max.apply(null, (st.I.byMonth[anyo] || [0]).concat(st.G.byMonth[anyo] || [0])) || 1;
     let h = '<section class="esc s-hero" data-esc="hero"><div class="fijo-e"><h1 class="vh" style="position:absolute;clip-path:inset(50%)">Resumen de ' + quien + '</h1><div class="txt">' +
-      '<div class="tarj"><div class="lead">' + (MOBILE ? "Balance" : "Balance de " + quien) + navAnyoHTML(st, tot ? "total" : "anyo", anyo).replace('class="anav"', 'class="anav" style="margin-left:10px"') + '</div>' +
+      '<div class="tarj osc"><div class="lead">' + (MOBILE ? "Balance" : "Balance de " + quien) + navAnyoHTML(st, tot ? "total" : "anyo", anyo).replace('class="anav"', 'class="anav" style="margin-left:10px"') + '</div>' +
       '<button class="balance" data-act="colM-toggle" title="Cambiar entre año y total" aria-label="Balance ' + money0(ing - gas) + '. Cambiar entre año y total">' + eurG(ing - gas) + '</button>' +
       '<div class="abajo"><div class="par"><div class="ing"><b>' + money0(ing) + '</b>Ingresos</div><div class="gas"><b>' + money0(gas) + '</b>Gastos</div>' +
       (MOBILE ? '<button class="bt2" data-act="ir" data-s="cuentas">Cuentas</button>' : '') + '</div>' +
       '<div class="acc-h"><button class="mas" data-act="ir" data-s="cuentas">Ver cuentas</button><button class="bt2" data-act="ir" data-s="meses">Mes a mes</button></div></div></div></div></div></section>';
     if (st.G.types.length) h += '<section class="esc" data-esc="gastos"><div class="fijo-e"><div class="txt" id="gtxt" style="' + (MOBILE ? '' : (U.prop === "todas" ? 'width:min(25vw,380px)' : 'width:min(33vw,480px)')) + '">' +
-      '<div class="lead g-lab">Gastos</div><h2 class="titular g-cifra">' + eurG(gas) + '</h2><p class="baj">' + (tot ? 'Desde el principio' : 'Año ' + anyo) + '</p></div>' +
+      '<div class="tarj osc"><div class="lead g-lab">Gastos</div><h2 class="titular g-anyo">' + (tot ? 'Total' : anyo) + '</h2><div class="g-cifra">' + money0(gas) + '</div></div></div>' +
       '<div id="marcas" style="position:absolute;inset:0"><svg class="hilos"></svg><div id="gleg" class="gleg"></div></div></div></section>';
     h += '<section class="esc" data-esc="meses"><div class="fijo-e noct"><div class="txt"><div class="tarj osc"><div class="lead m-lab">Ingresos</div><h2 class="titular m-mes" id="mes-t">Enero</h2>' +
       '<div class="mesdat" id="mes-d"></div></div></div><div class="tira">' +
@@ -75,7 +75,7 @@ function initApp() {
       Object.keys(o).sort((a, b) => o[b] - o[a]).slice(0, 7).forEach(t => { if (o[t]) gastos.push({ casa: casa, t: t, v: money0(o[t]) }); }); });
     const nMes = (i) => { document.body.dataset.prop = U.prop;
       const t = el("mes-t"); if (!t) return; const I = (st.I.byMonth[anyo] || [])[i] || 0, G2 = (st.G.byMonth[anyo] || [])[i] || 0, futuro = anyo === YEAR_NOW && i > NOW.getMonth();
-      t.textContent = MESES[i]; el("mes-d").innerHTML = '<div class="ing"><b>' + money0(I) + '</b>Ingresos</div><div class="gas"><b>' + money0(G2) + '</b>Gastos</div><div><b>' + money0(I - G2) + '</b>Balance</div>';
+      t.textContent = MESES[i]; el("mes-d").innerHTML = '<div class="ing"><b>' + money0(I) + '</b>Ingresos</div><div class="gas"><b>' + money0(G2) + '</b>Gastos</div><div class="bal"><b>' + money0(I - G2) + '</b>Balance</div>';
       document.querySelectorAll(".tira button").forEach((b, j) => b.classList.toggle("on", j === i)); };
     Escena.pinta({ prop: vistaAct() === "viviendas" ? U.vprop : U.prop, vista: vistaAct(), pagos, gastos, gestor: nMes, elige: (k) => { if (vistaAct() !== "resumen") return; act("prop", { p: U.prop === k ? "todas" : k }); } });
     const mIni = _mesSel != null ? _mesSel : anyo === YEAR_NOW ? NOW.getMonth() : 11; Escena.ok ? Escena.mes(mIni) : nMes(mIni); document.body.classList.toggle("osc", vistaAct() === "resumen"); document.documentElement.classList.toggle("encaje", vistaAct() === "resumen");
@@ -161,7 +161,7 @@ function roscoHTML(B, kind) {
   const R = 46, C = 2 * Math.PI * R, hueco = filas.length > 1 ? 1.6 : 0; let ac = 0, arcos = "";
   filas.forEach((f, i) => { const l = f[1] / tot * C, d = Math.max(.01, l - hueco); arcos += '<circle r="' + R + '" cx="60" cy="60" fill="none" stroke="' + tonos[i % tonos.length] + '" stroke-width="11" stroke-dasharray="' + d.toFixed(2) + ' ' + (C - d).toFixed(2) + '" stroke-dashoffset="' + (-ac).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + esc(f[0]) + ': ' + money0(f[1]) + '</title></circle>'; ac += l; });
   let h = '<div class="ros ' + kind + '"><div class="ros-g"><svg viewBox="0 0 120 120" aria-hidden="true"><circle r="' + R + '" cx="60" cy="60" fill="none" stroke="var(--surface2)" stroke-width="11"/>' + arcos + '</svg>' +
-    '<div class="ros-c"><b>' + money0(tot) + '</b><span>' + (kind === "ingreso" ? "ingresos" : "gastos") + '</span></div></div><div class="ros-l">';
+    '<div class="ros-c"><b>' + money0(tot) + '</b><span>' + (kind === "ingreso" ? "Ingresos" : "Gastos") + '</span></div></div><div class="ros-l">';
   filas.forEach((f, i) => { h += '<div class="ros-f"><i style="background:' + tonos[i % tonos.length] + '"></i><span>' + esc(f[0]) + '</span><b>' + money0(f[1]) + '</b><em>' + Math.round(f[1] / tot * 100) + '%</em></div>'; });
   return h + '</div></div>';
 }
