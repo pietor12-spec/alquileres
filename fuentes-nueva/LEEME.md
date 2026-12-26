@@ -28,7 +28,7 @@
 - No tiene sonido. Se pausa al bajar y se quita si el aparato va justo (`vida()` en `escenario.js`).
 - Lo que se mueve se apunta en `VIDA` (`paisajes.js`). Todo debe volver a su sitio al acabar el bucle.
 - Si cambias un paisaje, rehaz también su vídeo: `node mueve.mjs madrid.pc,madrid.movil`. Hace falta `ffmpeg`. Tarda unos 5 minutos por vídeo.
-- Si cambian las imágenes, cambia el nombre de la carpeta (`img8`) en `escenario.js`, `empaqueta.py` y `monta.py`. Así nadie ve las antiguas guardadas.
+- Si cambian las imágenes, cambia el nombre de la carpeta (`img9`) en `escenario.js`, `empaqueta.py` y `monta.py`. Así nadie ve las antiguas guardadas.
 
 ## Qué hay en cada vista
 

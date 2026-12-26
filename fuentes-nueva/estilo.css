@@ -534,3 +534,40 @@ body .s-hero .tarj .balance,body[data-prop] .s-hero .tarj .balance{font-size:cla
   .s-hero .tarj.clara .par b,.tarj.osc .mesdat b{font-size:21px}
   .titular.g-anyo{font-size:min(14vw,58px)}.esc[data-esc=gastos] .g-lab{font-size:19px;margin-top:8px}.g-cifra{font-size:min(12vw,50px)}
 }
+
+/* ══ v12: el resumen sin tarjeta, con las cifras grandes donde no estorba el paisaje; «Total» en ingresos ══ */
+.tarj.nada{background:none;box-shadow:none;padding:0;width:auto;height:auto;display:block;color:var(--text)}
+.s-hero .tarj.nada,body.osc .s-hero .tarj.nada{color:var(--text)}
+body .s-hero .tarj.nada .balance,body[data-prop] .s-hero .tarj.nada .balance{font-size:clamp(64px,6.6vw,118px);margin:4px 0 10px -.04em;text-align:left;text-shadow:0 2px 24px rgba(255,255,255,.7)}
+.s-hero .tarj.nada .lead{font-size:clamp(18px,1.6vw,24px)}
+.s-hero .tarj.nada .par{border:0;padding-top:0;gap:8px 40px}
+.s-hero .tarj.nada .par b,body.osc .s-hero .tarj.nada .par b{font-size:clamp(28px,2.6vw,42px)}
+.s-hero .tarj.nada .par div,body.osc .s-hero .tarj.nada .par div{color:#3C4663;font-size:16px}
+.s-hero .tarj.nada .par .ing b,body.osc .s-hero .tarj.nada .par .ing b{color:var(--green)}.s-hero .tarj.nada .par .gas b,body.osc .s-hero .tarj.nada .par .gas b{color:var(--red)}
+.s-hero .tarj.nada .anav-b{box-shadow:inset 0 0 0 1.5px rgba(11,18,48,.3);color:var(--text);background:rgba(255,255,255,.45)}
+body.osc #velo,body[data-mom=hero] #velo{opacity:1}
+@media(min-width:761px){
+  /* Total: arriba a la izquierda, en el cielo · Donostia: arriba, en el cielo entre los montes · Madrid: abajo a la izquierda, sobre un velo claro */
+  .s-hero .txt{top:clamp(86px,12vh,120px);bottom:auto}
+  body[data-prop=donostia] .s-hero .txt{left:34vw;top:clamp(80px,10vh,110px)}
+  body[data-prop=madrid] .s-hero .txt{top:auto;bottom:clamp(30px,7vh,70px)}
+  body.osc #velo,body[data-prop=todas].osc #velo{background:radial-gradient(58% 60% at 8% 4%,rgba(255,255,255,.8) 0,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 82%)}
+  body[data-prop=donostia].osc #velo{background:radial-gradient(46% 46% at 46% 6%,rgba(255,255,255,.75) 0,rgba(255,255,255,.35) 52%,rgba(255,255,255,0) 84%)}
+  body[data-prop=madrid].osc #velo{background:radial-gradient(60% 70% at 0 100%,rgba(255,255,255,.9) 0,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 80%)}
+}
+@media(max-width:760px){
+  .s-hero .txt{top:calc(var(--sat) + 78px)}
+  body .s-hero .tarj.nada .balance,body[data-prop] .s-hero .tarj.nada .balance{font-size:min(22vw,100px);text-align:center;margin:2px 0 6px}
+  .s-hero .tarj.nada .lead{justify-content:center}
+  .s-hero .tarj.nada .par{justify-content:center;gap:10px 34px;text-align:center}
+  .s-hero .tarj.nada .par b,body.osc .s-hero .tarj.nada .par b{font-size:26px}
+  .s-hero .tarj.nada .par .bt2{display:none}
+  body.osc #velo{background:linear-gradient(180deg,rgba(255,255,255,.85) 0,rgba(255,255,255,.55) 28%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 100%)}
+}
+/* ingresos: el total primero, con el año al lado */
+.m-tot{margin-left:auto;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#D5DCF2;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);pointer-events:auto}
+.m-tot.on{background:#fff;color:#0B1230;box-shadow:none}
+.m-anyo{font-size:.5em;font-weight:600;color:#C6CFEC;letter-spacing:-.01em;vertical-align:.35em;margin-left:.15em}
+.tarj.osc .mesdat{flex-wrap:nowrap;gap:6px clamp(14px,1.6vw,26px)}
+.tarj.osc .mesdat b{font-size:clamp(18px,1.55vw,25px)}
+@media(max-width:760px){.tarj.osc .mesdat{gap:6px 16px}.tarj.osc .mesdat b{font-size:18px}.tarj.osc .mesdat div{font-size:12.5px}}
