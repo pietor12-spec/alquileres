@@ -22,6 +22,7 @@ table,.num,.cifra{font-variant-numeric:tabular-nums lining-nums}
 #cielo,#noche,#velo,#esce{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;pointer-events:none;overflow:hidden}
 #cielo{background:#DCE4EF}#noche{display:none}
 .cua{position:absolute;left:0;top:0;transform-origin:0 0}.cua img,.cua canvas,.cua svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dia video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;opacity:0;transition:opacity .5s ease}.dia video.on{opacity:1}
 .dia img{opacity:0;transition:opacity .32s ease}.dia img.on{opacity:1}.dia img:not([src]){visibility:hidden}
 .noc,.des,#abi{opacity:0;transition:opacity .38s ease}.des{position:absolute;inset:0;background-size:cover;background-position:center}
 .noc svg polygon{fill:rgba(255,214,120,.16);stroke:#FFD678;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
@@ -31,7 +32,7 @@ body[data-mom=gastos] .bloq img{transform:none}#marcas{opacity:0;transition:opac
 #esce.ficha::after{content:"";position:absolute;inset:36lvh 0 0;background:linear-gradient(rgba(230,234,241,0),var(--bg) 11lvh)}
 #velo{transition:opacity .35s;opacity:0}body[data-mom=hero] #velo,body[data-mom=meses] #velo{opacity:1}
 #velo{background:radial-gradient(78% 92% at 0 100%,rgba(255,255,255,.86) 0,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 78%)}
-body.osc #velo,body.nocturno #velo{background:radial-gradient(74% 84% at 0 100%,rgba(9,14,36,.88) 0,rgba(9,14,36,.62) 48%,rgba(9,14,36,0) 82%)}
+body.osc #velo,body.nocturno #velo{background:radial-gradient(70% 82% at 0 100%,rgba(9,14,36,.86) 0,rgba(9,14,36,.55) 48%,rgba(9,14,36,0) 82%)}
 body.nocturno #velo{background:radial-gradient(82% 96% at 0 100%,rgba(9,14,36,.86) 0,rgba(9,14,36,.58) 45%,rgba(9,14,36,0) 80%),linear-gradient(0deg,rgba(7,11,34,.8) 0,rgba(7,11,34,0) 27%)}
 body.sin-escena #esce,body.sin-escena #cielo,body.sin-escena #velo{display:none}
 #carga{position:fixed;inset:0;z-index:900;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:16px;transition:opacity .5s}

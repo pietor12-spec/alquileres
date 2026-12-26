@@ -7,10 +7,10 @@
    ══════════════════════════════════════════════════════════════ */
 const Escena = (function () {
   const DIM = /*DATOS*/;
-  const RUTA = "img/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const RUTA = "img2/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const NS = "http://www.w3.org/2000/svg", TAM = { pc: [2240, 1260], movil: [1080, 2340] };
   const raiz = nuevo("div"); raiz.id = "esce";
-  raiz.innerHTML = '<div class="cua dia"><img alt=""><img alt=""></div><div class="des"></div><div class="cua noc"><canvas></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><div id="abi"></div>';
+  raiz.innerHTML = '<div class="cua dia"><img alt=""><img alt=""><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><div class="des"></div><div class="cua noc"><canvas></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><div id="abi"></div>';
   const cDia = raiz.children[0], des = raiz.children[1], cNoc = raiz.children[2], abi = raiz.children[3], im = cDia.children, lz = cNoc.children[0], sv = cNoc.children[1];
   const D3 = { prop: "todas", vista: "resumen", pagos: { madrid: [], donostia: [] }, gastos: [], gestor: null, mes: 11 };
   let AN = 0, AL = 0, fmt = "", cara = 0, puesta = "", pint = "", marcas = [], ojo = null, listo = null, primera = new Promise(r => listo = r), mov = false;
@@ -26,11 +26,19 @@ const Escena = (function () {
     [cDia, cNoc].forEach(q => { q.style.width = (w * e).toFixed(1) + "px"; q.style.height = (h * e).toFixed(1) + "px"; q.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; });
     D3.marco = [x, y, w * e, h * e]; }
   function viste() {
-    const f = formato(), n = D3.prop + "-" + f; if (n !== puesta) { puesta = n; fmt = f;
-      carga(n + "-d").then(i => { if (puesta !== n) return; const a = im[cara], b = im[cara = 1 - cara]; b.src = i.src; b.classList.add("on"); a.classList.remove("on"); encuadra(); listo(); despues(); }, listo);
+    const f = formato(), n = D3.prop + "-" + f; if (n !== puesta) { puesta = n; fmt = f; calla();
+      carga(n + "-d").then(i => { if (puesta !== n) return; const a = im[cara], b = im[cara = 1 - cara]; b.src = i.src; b.classList.add("on"); a.classList.remove("on"); encuadra(); listo(); despues(); clearTimeout(tv); tv = setTimeout(vida, 450); }, listo);
       des.style.backgroundImage = 'url("' + RUTA + n + '-b.webp")'; pint = ""; lz.style.opacity = 0; }
     else encuadra();
     noche(); abierta(); }
+  /* movimiento: un vídeo corto encima del dibujo, solo en la portada. Si el aparato va justo, se quita y queda el dibujo */
+  const vd = cDia.children[2]; let tv = 0, sinVida = matchMedia("(prefers-reduced-motion:reduce)").matches || !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""))); vd.muted = true; vd.defaultMuted = true;
+  try { if (sessionStorage.getItem("alq:sinvida")) sinVida = true; } catch (e) {}
+  function calla() { vd.classList.remove("on"); vd.pause(); }
+  function vida() { if (sinVida || D3.vista !== "resumen" || document.hidden || document.body.dataset.mom !== "hero") { if (!vd.paused) vd.pause(); return; }
+    const u = "vid/" + puesta + ".mp4", n = puesta; if (vd.getAttribute("src") !== u) { vd.classList.remove("on"); vd.src = u; } const p = vd.play(); if (p) p.then(() => { if (puesta !== n) return; vd.classList.add("on"); vigilaRitmo(); }).catch(() => 0); }
+  let mirando = 0; function vigilaRitmo() { if (mirando) return; mirando = 1; let a = 0, n = 0, lentos = 0; const f = t => { if (vd.paused || document.hidden) { mirando = 0; return; } if (a && n > 20 && t - a > 40) lentos++; a = t; if (++n < 200) requestAnimationFrame(f); else { mirando = 0; if (lentos > 36) { sinVida = true; try { sessionStorage.setItem("alq:sinvida", "1"); } catch (e) {} calla(); } } }; requestAnimationFrame(f); }
+  document.addEventListener("visibilitychange", vida);
   let adel = 0; function despues() { if (adel) return; adel = 1; const f = fmt, idle = window.requestIdleCallback || (g => setTimeout(g, 400)); const cola = []; [D3.prop, "todas", "madrid", "donostia"].forEach(p => ["d", "b", "n1", "n0"].forEach(k => cola.push(p + "-" + f + "-" + k))); ["madrid", "donostia"].forEach(k => { for (let i = 1; i < 7; i++) cola.push("x-" + k + "-" + i); });
     const sig = () => { const n = cola.shift(); if (n) carga(n).catch(() => 0).then(() => idle(sig)); }; idle(sig); }
 
@@ -67,7 +75,7 @@ const Escena = (function () {
         const ax = der ? x - 9 : x + w + 9, ay = ys[i] + 24; el2("path", { d: "M" + ax.toFixed(1) + " " + ay.toFixed(1) + "L" + (ax + (m.x - ax) * .35).toFixed(1) + " " + ay.toFixed(1) + "L" + m.x.toFixed(1) + " " + m.y.toFixed(1) }); el2("circle", { r: 5, cx: m.x, cy: m.y }); }); }); }
 
   /* qué se ve: lo decide la sección que cruza el centro de la pantalla */
-  function momento(n) { const b = document.body; if (b.dataset.mom === n) return; b.dataset.mom = n; b.classList.toggle("nocturno", n === "meses"); b.classList.toggle("con-hoja", n === "cuentas"); }
+  function momento(n) { const b = document.body; if (b.dataset.mom === n) return; b.dataset.mom = n; b.classList.toggle("nocturno", n === "meses"); b.classList.toggle("con-hoja", n === "cuentas"); vida(); }
   function vigila() { if (ojo) ojo.disconnect(); if (D3.vista !== "resumen") { momento("hero"); return; } ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) momento(e.target.dataset.esc || "cuentas"); }), { rootMargin: "-50% 0px -49% 0px" }); document.querySelectorAll("[data-esc],#cuentas").forEach(e => ojo.observe(e)); }
   function mide() { AN = innerWidth; AL = raiz.clientHeight || innerHeight; viste(); }
   addEventListener("resize", () => { if (mov && (innerWidth !== AN || Math.abs(raiz.clientHeight - AL) > 40)) mide(); });
@@ -75,5 +83,5 @@ const Escena = (function () {
 
   return { ok: true, lienzo: raiz, get lista() { return primera; },
     pinta(o) { Object.assign(D3, o); if (mov) { mide(); vigila(); } else { mov = true; mide(); vigila(); } },
-    arranca() { mide(); }, vista(v) { D3.vista = v; }, mes(i) { D3.mes = i; marcaMes(); if (D3.gestor) D3.gestor(i); } };
+    arranca() { mide(); }, vista(v) { D3.vista = v; if (v !== "resumen") vd.pause(); }, mes(i) { D3.mes = i; marcaMes(); if (D3.gestor) D3.gestor(i); } };
 })();

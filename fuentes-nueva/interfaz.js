@@ -80,7 +80,7 @@ function initApp() {
       el("mes-n").textContent = c.length ? "Alquiler cobrado en " + c.join(" y ") + "." : futuro ? "Este mes aún no ha llegado." : "Ningún alquiler apuntado este mes.";
       document.querySelectorAll(".tira button").forEach((b, j) => b.classList.toggle("on", j === i)); };
     Escena.pinta({ prop: vistaAct() === "viviendas" ? U.vprop : U.prop, vista: vistaAct(), pagos, gastos, gestor: nMes, elige: (k) => { if (vistaAct() !== "resumen") return; act("prop", { p: U.prop === k ? "todas" : k }); } });
-    const mIni = _mesSel != null ? _mesSel : anyo === YEAR_NOW ? NOW.getMonth() : 11; Escena.ok ? Escena.mes(mIni) : nMes(mIni); document.body.classList.toggle("osc", vistaAct() === "resumen" && U.prop !== "donostia"); document.documentElement.classList.toggle("encaje", vistaAct() === "resumen");
+    const mIni = _mesSel != null ? _mesSel : anyo === YEAR_NOW ? NOW.getMonth() : 11; Escena.ok ? Escena.mes(mIni) : nMes(mIni); document.body.classList.toggle("osc", vistaAct() === "resumen"); document.documentElement.classList.toggle("encaje", vistaAct() === "resumen");
   }
 
   function tablaMovs(list) {

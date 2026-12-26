@@ -21,3 +21,18 @@
 5. `python3 empaqueta.py` y `python3 monta.py`
 
 `d` es de día, `n1` de noche con todas las ventanas encendidas y `n0` con todas apagadas. La app mezcla las dos según los meses cobrados. `empaqueta.py` necesita todas las vistas de una vez, porque también calcula dónde está cada ventana.
+
+## Movimiento (vídeos cortos)
+
+- La portada pone un vídeo en bucle de 8 segundos encima del dibujo de día. Están en `../nueva/vid/`.
+- No tiene sonido. Se pausa al bajar y se quita si el aparato va justo (`vida()` en `escenario.js`).
+- Lo que se mueve se apunta en `VIDA` (`paisajes.js`). Todo debe volver a su sitio al acabar el bucle.
+- Si cambias un paisaje, rehaz también su vídeo: `node mueve.mjs madrid.pc,madrid.movil`. Hace falta `ffmpeg`. Tarda unos 5 minutos por vídeo.
+- Si cambian las imágenes, cambia el nombre de la carpeta (`img2`) en `escenario.js`, `empaqueta.py` y `monta.py`. Así nadie ve las antiguas guardadas.
+
+## Qué hay en cada vista
+
+- `todas`: calle y parque neutros, sin nada de Madrid ni de Donosti.
+- `madrid`: avenida con coches a la izquierda, dos torres inclinadas y cuatro torres. El estadio, detrás de la casa.
+- `donostia`: paseo en dos franjas (baldosa clara y camino de tierra), barandilla, dos columnas (una con reloj), bancos y tamarindos. Igueldo a la izquierda, la isla en medio y Urgull detrás de la casa.
+- Al pie de Igueldo hay un mirador inventado. La escultura de Chillida no se reproduce porque es una obra con derechos.
