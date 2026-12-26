@@ -609,3 +609,14 @@ body.c-osc .hoja .yearnav button,body.c-osc .hoja .anav-b{color:#fff;box-shadow:
 body.c-osc .hoja .osc-btn{background:#fff;color:#0B1230;box-shadow:none}
 @media(max-width:760px){.hoja .cab p{display:none}.osc-btn{margin-left:auto}}
 body.c-osc .hoja .mx tr.sum.ing td{color:#5FD8A0}body.c-osc .hoja .mx tr.sum.gas td{color:#FF8A93}body.c-osc .hoja .mx tr.sum.bal td{color:#8FB0FF}body.c-osc .hoja .mx tr.sub td{color:var(--muted)}
+/* ══ v16 (móvil): ingresos y gastos alineados con la cifra grande; mes a mes sin tarjeta ══ */
+@media(max-width:760px){
+  .s-hero .tarj.nada .lead{justify-content:flex-start}
+  body .s-hero .tarj.nada .balance,body[data-prop] .s-hero .tarj.nada .balance{text-align:left}
+  .s-hero .tarj.nada .par{justify-content:flex-start;text-align:left;gap:10px 40px}
+  .esc[data-esc=meses] .tarj.osc{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;height:auto;width:100%;gap:6px}
+  .titular.m-mes{font-size:min(10vw,40px)}
+  .tarj.osc .mesdat{gap:6px 24px;margin-top:4px}.tarj.osc .mesdat b{font-size:24px}.tarj.osc .mesdat div{font-size:14px}
+  .m-lab{font-size:18px}
+  body[data-mom=meses] #velo{opacity:1;background:linear-gradient(180deg,rgba(7,11,34,.88) 0,rgba(7,11,34,.62) 24%,rgba(7,11,34,0) 40%,rgba(7,11,34,0) 62%,rgba(7,11,34,.88) 80%)}
+}
