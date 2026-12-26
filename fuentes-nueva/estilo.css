@@ -580,3 +580,10 @@ body.osc #velo,body[data-mom=hero] #velo{opacity:1}
   /* la tarjeta de ingresos, en el mismo sitio en Total, Madrid y Donostia */
   body[data-prop=madrid] .esc[data-esc=meses] .txt,body[data-prop=donostia] .esc[data-esc=meses] .txt{top:clamp(86px,13vh,130px)}
 }
+/* ══ v14: el resumen de Total abajo como los otros; la tarjeta de ingresos algo más abajo y a la izquierda en los tres ══ */
+@media(min-width:761px){
+  body[data-prop] .s-hero .txt{left:calc(var(--lado) + 3.5vw);top:auto;bottom:clamp(30px,7vh,70px)}
+  body[data-prop].osc #velo{background:radial-gradient(60% 70% at 0 100%,rgba(255,255,255,.9) 0,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 80%)}
+  body[data-prop] .esc[data-esc=meses] .txt{left:var(--lado);top:24vh}
+}
+@media(min-width:761px){body[data-prop=todas] .esc[data-esc=meses] .txt{top:16vh}}
