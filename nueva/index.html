@@ -608,6 +608,13 @@ body.osc #velo,body[data-mom=hero] #velo{opacity:1}
   body[data-prop] .esc[data-esc=meses] .txt{left:var(--lado);top:24vh}
 }
 @media(min-width:761px){body[data-prop=todas] .esc[data-esc=meses] .txt{top:16vh}}
+/* ══ v15: resumen algo más arriba; ingresos algo más abajo y a la izquierda; tabla de gastos más arriba y a la izquierda ══ */
+@media(min-width:761px){
+  body[data-prop] .s-hero .txt{bottom:clamp(56px,12vh,118px)}
+  body[data-prop] .esc[data-esc=meses] .txt{left:max(14px,calc(var(--lado) - 2vw));top:28vh}
+  body[data-prop=todas] .esc[data-esc=meses] .txt{top:19vh}
+  .gleg{left:max(14px,calc(var(--lado) - 1vw));bottom:clamp(80px,17vh,170px)}
+}
 </style>
 </head>
 <body>
