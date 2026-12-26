@@ -489,3 +489,24 @@ body[data-prop=todas].osc #velo{background:none}
   .g-cifra{font-size:min(9vw,36px)}
   .gleg{bottom:calc(var(--sab) + 108px)}
 }
+
+/* ══ v10: tarjetas más pequeñas, sin botones; el mes a mes de Madrid y Donostia no se recorta ══ */
+.tarj.clara,.tarj.osc{width:clamp(290px,22vw,350px);height:clamp(188px,24vh,226px);padding:16px 22px;border-radius:22px;gap:4px}
+.tarj .lead,.g-lab,.m-lab{font-size:clamp(15px,1.25vw,19px)}
+.titular.m-mes,.titular.g-anyo,.s-hero .tarj .balance{font-size:clamp(36px,3.3vw,56px)}
+.s-hero .tarj.clara .par b,.tarj.osc .mesdat b{font-size:clamp(18px,1.55vw,24px)}
+.s-hero .tarj.clara .par div,.tarj.osc .mesdat div{font-size:13px}
+.g-cifra{font-size:clamp(24px,2.2vw,36px)}
+.anav-b{width:32px;height:32px;font-size:20px}.anav-l{min-width:46px}
+body[data-mom=meses] #esce{translate:none}
+body[data-prop=todas][data-mom=meses] #esce{translate:0 -11lvh}
+@media(min-width:761px){body[data-prop=madrid] .esc[data-esc=meses] .txt,body[data-prop=donostia] .esc[data-esc=meses] .txt{top:34vh}}
+@media(max-width:760px){
+  .tarj.clara,.tarj.osc,.s-hero .tarj.clara,.esc[data-esc=gastos] .tarj.clara{height:172px;padding:12px 16px 14px}
+  .titular.m-mes,.titular.g-anyo,.s-hero .tarj .balance{font-size:min(11vw,46px)}
+  .s-hero .tarj.clara .par b,.tarj.osc .mesdat b{font-size:20px}
+  .g-cifra{font-size:min(8vw,32px)}
+  body[data-prop=todas][data-mom=meses] #esce{translate:0 -9lvh}
+}
+body .s-hero .tarj .balance,body[data-prop] .s-hero .tarj .balance{font-size:clamp(36px,3.3vw,56px);margin:0}
+@media(max-width:760px){body .s-hero .tarj .balance,body[data-prop] .s-hero .tarj .balance{font-size:min(11vw,46px)}}

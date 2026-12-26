@@ -2,7 +2,7 @@
    - Archivos de la app: red primero (así siempre ves la última versión) y, si no hay red, la copia guardada.
    - Fuentes de Google: copia guardada primero.
    - La API de GitHub (sincronización) nunca se cachea. */
-const CACHE = "alquileres-3d-v9";
+const CACHE = "alquileres-3d-v10";
 const APP = ["./", "index.html", "manifest.webmanifest", "../icons/logo.svg", "../icons/icon-192.png",
   "../icons/icon-512.png", "../icons/apple-touch-icon.png", "../icons/favicon-32.png"];
 
@@ -27,7 +27,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   if (url.pathname.endsWith(".mp4")) return; // los vídeos los gestiona el navegador
   /* los dibujos no cambian: se guardan y no se vuelven a pedir */
-  if (url.pathname.includes("/nueva/img6/")) {
+  if (url.pathname.includes("/nueva/img7/")) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));
     return;
   }
