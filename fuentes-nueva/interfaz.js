@@ -39,16 +39,16 @@ function initApp() {
     const act = fijosOf(U.prop).filter(f => f.active);
     const max = Math.max.apply(null, (st.I.byMonth[anyo] || [0]).concat(st.G.byMonth[anyo] || [0])) || 1;
     let h = '<section class="esc s-hero" data-esc="hero"><div class="fijo-e"><h1 class="vh" style="position:absolute;clip-path:inset(50%)">Resumen de ' + quien + '</h1><div class="txt">' +
-      '<div class="lead">' + (MOBILE ? "Balance" : "Balance de " + quien) + navAnyoHTML(st, tot ? "total" : "anyo", anyo).replace('class="anav"', 'class="anav" style="margin-left:10px"') + '</div>' +
+      '<div class="tarj"><div class="lead">' + (MOBILE ? "Balance" : "Balance de " + quien) + navAnyoHTML(st, tot ? "total" : "anyo", anyo).replace('class="anav"', 'class="anav" style="margin-left:10px"') + '</div>' +
       '<button class="balance" data-act="colM-toggle" title="Cambiar entre año y total" aria-label="Balance ' + money0(ing - gas) + '. Cambiar entre año y total">' + eurG(ing - gas) + '</button>' +
       '<div class="abajo"><div class="par"><div class="ing"><b>' + money0(ing) + '</b>Ingresos</div><div class="gas"><b>' + money0(gas) + '</b>Gastos</div>' +
       (MOBILE ? '<button class="bt2" data-act="ir" data-s="cuentas">Cuentas</button>' : '') + '</div>' +
-      '<div class="acc-h"><button class="mas" data-act="ir" data-s="cuentas">Ver cuentas</button><button class="bt2" data-act="ir" data-s="meses">Mes a mes</button></div></div></div></div></section>';
+      '<div class="acc-h"><button class="mas" data-act="ir" data-s="cuentas">Ver cuentas</button><button class="bt2" data-act="ir" data-s="meses">Mes a mes</button></div></div></div></div></div></section>';
     if (st.G.types.length) h += '<section class="esc" data-esc="gastos"><div class="fijo-e"><div class="txt" id="gtxt" style="' + (MOBILE ? '' : (U.prop === "todas" ? 'width:min(25vw,380px)' : 'width:min(33vw,480px)')) + '">' +
-      '<h2 class="titular"' + (MOBILE ? ' style="font-size:min(11.4vw,50px);white-space:nowrap"' : U.prop === "todas" ? ' style="font-size:clamp(40px,4.4vw,76px)"' : '') + '>' + money0(gas) + ' en gastos</h2><p class="baj">' + (MOBILE ? '' : 'Cada pieza del edificio lleva el gasto que le toca. ') + (tot ? 'Desde el principio.' : 'Año ' + anyo + '.') + '</p></div>' +
+      '<div class="lead g-lab">Gastos</div><h2 class="titular g-cifra">' + eurG(gas) + '</h2><p class="baj">' + (tot ? 'Desde el principio' : 'Año ' + anyo) + '</p></div>' +
       '<div id="marcas" style="position:absolute;inset:0"><svg class="hilos"></svg><div id="gleg" class="gleg"></div></div></div></section>';
     h += '<section class="esc" data-esc="meses"><div class="fijo-e noct"><div class="txt"><h2 class="titular" id="mes-t">Enero</h2>' +
-      '<div class="mesdat" id="mes-d"></div><p class="baj" id="mes-n"></p></div><div class="tira">' +
+      '<div class="mesdat" id="mes-d"></div><p class="baj" id="mes-n"></p></div><div class="tira-ley"><span class="ing">Ingresos</span><span class="gas">Gastos</span></div><div class="tira">' +
       MESES.map((m, i) => { const a = (st.I.byMonth[anyo] || [])[i] || 0, b = (st.G.byMonth[anyo] || [])[i] || 0;
         return '<button data-act="ir-mes" data-i="' + i + '" data-l="' + m[0] + '" aria-label="' + m + '"><i><u style="height:' + (a / max * 100).toFixed(1) + '%"></u><u style="height:' + (b / max * 100).toFixed(1) + '%"></u></i>' + (MOBILE ? '' : MESES_C[i]) + '</button>'; }).join("") +
       '</div></div></section>';
@@ -59,11 +59,11 @@ function initApp() {
       '<div class="kpis">' + [["Ingresos totales", money(st.I.grand)], ["Gastos totales", money(st.G.grand)], ["Balance " + YEAR_NOW, money(st.balAnyo)], ["Ingreso mensual", money(st.I.grand / (st.nY * 12))], ["Gasto mensual", money(st.G.grand / (st.nY * 12))], ["Fijos activos", act.length]]
         .map(k => '<div>' + k[0] + '<b>' + k[1] + '</b></div>').join("") + '</div>' +
       '<div class="tres"><div class="chart-card"><div class="chart-head"><div class="chart-title">Ingresos, gastos y balance</div></div><div class="wrapx">' + (MOBILE ? balanceHTML(st, tot ? "total" : "anyo", anyo) : balanceHTML(st)) + '</div></div>' +
-      '<div class="donas"><div class="chart-card"><div class="chart-head"><div class="chart-title">De dónde viene</div></div>' + donutHTML(st.I, "ingreso", 5) + '</div>' +
-      '<div class="chart-card"><div class="chart-head"><div class="chart-title">En qué se va</div></div>' + donutHTML(st.G, "gasto", 6) + '</div></div>' +
+      '<div class="donas"><div class="chart-card"><div class="chart-head"><div class="chart-title">De dónde viene</div></div>' + repartoHTML(st.I, "ingreso") + '</div>' +
+      '<div class="chart-card"><div class="chart-head"><div class="chart-title">En qué se va</div></div>' + repartoHTML(st.G, "gasto") + '</div></div>' +
       '<div class="mitad"><div class="chart-card"><div class="chart-head"><div class="chart-title">Por meses</div><div class="yearnav"><button data-act="mesAnyo" data-d="-1"' + (iy <= 0 ? ' disabled' : '') + ' aria-label="Año anterior">‹</button><span>' + ay + '</span><button data-act="mesAnyo" data-d="1"' + (iy >= ys.length - 1 ? ' disabled' : '') + ' aria-label="Año siguiente">›</button></div></div>' +
-      monthBarsHTML(st, ay, true, true) + '<div class="mes-cifras"><div><i class="ing"></i>Ingresos <b>' + money0(st.I.colTotals[ay] || 0) + '</b></div><div><i class="gas"></i>Gastos <b>' + money0(st.G.colTotals[ay] || 0) + '</b></div></div></div>' +
-      '<div class="chart-card"><div class="chart-head"><div class="chart-title">Por años</div></div>' + barsHTML(st) + '</div></div></div></div></section>';
+      mesesHTML(st, ay) + '<div class="mes-cifras"><div><i class="ing"></i>Ingresos <b>' + money0(st.I.colTotals[ay] || 0) + '</b></div><div><i class="gas"></i>Gastos <b>' + money0(st.G.colTotals[ay] || 0) + '</b></div></div></div>' +
+      '<div class="chart-card"><div class="chart-head"><div class="chart-title">Por años</div></div>' + anyosHTML(st) + '</div></div></div></div></section>';
     return h;
   }
 
@@ -143,6 +143,30 @@ function initApp() {
   abrirNav = function () {};
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { cerrarTodo(); pmenu(false); } });
   repaint();
+}
+/* ── gráficos de la hoja de cuentas ── */
+function repartoHTML(B, kind) {
+  const tonos = kind === "ingreso" ? ["#0B7F50", "#2FA272", "#66C29C", "#9BD8BD", "#C7EADB", "#075A39"] : ["#C9303F", "#E0606B", "#EC8E95", "#F3B5BA", "#F8D6D9", "#8E1F2B"];
+  const tot = B.grand || 0, filas = B.types.map(t => [t, B.rowTotals[t] || 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  if (!tot || !filas.length) return '<div class="rep-vacio">Sin ' + (kind === "ingreso" ? "ingresos" : "gastos") + ' todavía</div>';
+  const pct = v => v / tot * 100, mx = filas[0][1];
+  let h = '<div class="rep ' + kind + '"><div class="rep-tot"><b>' + money0(tot) + '</b><span>' + (kind === "ingreso" ? "ingresos" : "gastos") + ' en total</span></div>' +
+    '<div class="rep-barra">' + filas.map((f, i) => '<i style="flex:' + f[1] + ';background:' + tonos[i % tonos.length] + '" title="' + esc(f[0]) + ': ' + money0(f[1]) + '"></i>').join("") + '</div><div class="rep-filas">';
+  filas.forEach((f, i) => { h += '<div class="rep-f"><div class="rep-n"><i style="background:' + tonos[i % tonos.length] + '"></i>' + esc(f[0]) + '</div><b>' + money0(f[1]) + '</b><span>' + Math.round(pct(f[1])) + '%</span>' +
+    '<div class="rep-t"><u style="width:' + (f[1] / mx * 100).toFixed(1) + '%;background:' + tonos[i % tonos.length] + '"></u></div></div>'; });
+  return h + '</div></div>';
+}
+function mesesHTML(st, y) {
+  const I = st.I.byMonth[y] || new Array(12).fill(0), G = st.G.byMonth[y] || new Array(12).fill(0), mx = Math.max.apply(null, I.concat(G)) || 1, paso = Math.pow(10, Math.floor(Math.log10(mx))), tope = Math.ceil(mx / paso) * paso;
+  let h = '<div class="gm"><div class="gm-ejes">' + [1, .5, 0].map(f => '<span style="bottom:' + f * 100 + '%">' + money0(tope * f) + '</span>').join("") + '</div><div class="gm-cols">';
+  MESES.forEach((m, i) => { h += '<div class="gm-c" title="' + m + ': ingresos ' + money0(I[i]) + ', gastos ' + money0(G[i]) + '"><div class="gm-b"><u class="ing" style="height:' + (I[i] / tope * 100).toFixed(1) + '%"></u><u class="gas" style="height:' + (G[i] / tope * 100).toFixed(1) + '%"></u></div><span>' + MESES_C[i] + '</span></div>'; });
+  return h + '</div></div>';
+}
+function anyosHTML(st) {
+  const ys = st.years.length ? st.years : [YEAR_NOW], vals = ys.map(y => [st.I.colTotals[y] || 0, st.G.colTotals[y] || 0, st.bal[y] || 0]), mx = Math.max.apply(null, [].concat(...vals).map(Math.abs)) || 1;
+  let h = '<div class="ga-ley"><span class="ing">Ingresos</span><span class="gas">Gastos</span><span class="bal">Balance</span></div><div class="ga">';
+  ys.forEach((y, k) => { h += '<div class="ga-y"><div class="ga-bs">' + ["ing", "gas", "bal"].map((c, j) => '<div class="ga-b ' + c + '"><em>' + money0(vals[k][j]) + '</em><u style="height:' + (Math.max(0, vals[k][j]) / mx * 100).toFixed(1) + '%"></u></div>').join("") + '</div><span>' + y + '</span></div>'; });
+  return h + '</div>';
 }
 /* desplazamientos dentro del resumen */
 function irA(s) { const e = el(s) || document.querySelector('[data-esc="' + s + '"]'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 0, behavior: "smooth" }); }
