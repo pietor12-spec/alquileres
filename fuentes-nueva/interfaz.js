@@ -47,8 +47,8 @@ function initApp() {
     if (st.G.types.length) h += '<section class="esc" data-esc="gastos"><div class="fijo-e"><div class="txt" id="gtxt" style="' + (MOBILE ? '' : (U.prop === "todas" ? 'width:min(25vw,380px)' : 'width:min(33vw,480px)')) + '">' +
       '<div class="lead g-lab">Gastos</div><h2 class="titular g-cifra">' + eurG(gas) + '</h2><p class="baj">' + (tot ? 'Desde el principio' : 'Año ' + anyo) + '</p></div>' +
       '<div id="marcas" style="position:absolute;inset:0"><svg class="hilos"></svg><div id="gleg" class="gleg"></div></div></div></section>';
-    h += '<section class="esc" data-esc="meses"><div class="fijo-e noct"><div class="txt"><h2 class="titular" id="mes-t">Enero</h2>' +
-      '<div class="mesdat" id="mes-d"></div><p class="baj" id="mes-n"></p></div><div class="tira-ley"><span class="ing">Ingresos</span><span class="gas">Gastos</span></div><div class="tira">' +
+    h += '<section class="esc" data-esc="meses"><div class="fijo-e noct"><div class="txt"><div class="tarj osc"><div class="lead m-lab">Ingresos</div><h2 class="titular m-mes" id="mes-t">Enero</h2>' +
+      '<div class="mesdat" id="mes-d"></div></div></div><div class="tira">' +
       MESES.map((m, i) => { const a = (st.I.byMonth[anyo] || [])[i] || 0, b = (st.G.byMonth[anyo] || [])[i] || 0;
         return '<button data-act="ir-mes" data-i="' + i + '" data-l="' + m[0] + '" aria-label="' + m + '"><i><u style="height:' + (a / max * 100).toFixed(1) + '%"></u><u style="height:' + (b / max * 100).toFixed(1) + '%"></u></i>' + (MOBILE ? '' : MESES_C[i]) + '</button>'; }).join("") +
       '</div></div></section>';
@@ -59,8 +59,8 @@ function initApp() {
       '<div class="kpis">' + [["Ingresos totales", money(st.I.grand)], ["Gastos totales", money(st.G.grand)], ["Balance " + YEAR_NOW, money(st.balAnyo)], ["Ingreso mensual", money(st.I.grand / (st.nY * 12))], ["Gasto mensual", money(st.G.grand / (st.nY * 12))], ["Fijos activos", act.length]]
         .map(k => '<div>' + k[0] + '<b>' + k[1] + '</b></div>').join("") + '</div>' +
       '<div class="tres"><div class="chart-card"><div class="chart-head"><div class="chart-title">Ingresos, gastos y balance</div></div><div class="wrapx">' + (MOBILE ? balanceHTML(st, tot ? "total" : "anyo", anyo) : balanceHTML(st)) + '</div></div>' +
-      '<div class="donas"><div class="chart-card"><div class="chart-head"><div class="chart-title">De dónde viene</div></div>' + repartoHTML(st.I, "ingreso") + '</div>' +
-      '<div class="chart-card"><div class="chart-head"><div class="chart-title">En qué se va</div></div>' + repartoHTML(st.G, "gasto") + '</div></div>' +
+      '<div class="donas"><div class="chart-card"><div class="chart-head"><div class="chart-title">De dónde viene</div></div>' + roscoHTML(st.I, "ingreso") + '</div>' +
+      '<div class="chart-card"><div class="chart-head"><div class="chart-title">En qué se va</div></div>' + roscoHTML(st.G, "gasto") + '</div></div>' +
       '<div class="mitad"><div class="chart-card"><div class="chart-head"><div class="chart-title">Por meses</div><div class="yearnav"><button data-act="mesAnyo" data-d="-1"' + (iy <= 0 ? ' disabled' : '') + ' aria-label="Año anterior">‹</button><span>' + ay + '</span><button data-act="mesAnyo" data-d="1"' + (iy >= ys.length - 1 ? ' disabled' : '') + ' aria-label="Año siguiente">›</button></div></div>' +
       mesesHTML(st, ay) + '<div class="mes-cifras"><div><i class="ing"></i>Ingresos <b>' + money0(st.I.colTotals[ay] || 0) + '</b></div><div><i class="gas"></i>Gastos <b>' + money0(st.G.colTotals[ay] || 0) + '</b></div></div></div>' +
       '<div class="chart-card"><div class="chart-head"><div class="chart-title">Por años</div></div>' + anyosHTML(st) + '</div></div></div></div></section>';
@@ -73,11 +73,9 @@ function initApp() {
     S.movs.forEach(m => { if (esIng(m) && /alquiler/i.test(m.type) && yOf(m) === anyo && num(m.amount) > 0) pagos[m.property][mOf(m)] = 1; });
     const gastos = []; (U.prop === "todas" ? ["madrid", "donostia"] : [U.prop]).forEach(casa => { const o = {}; listRes(casa).forEach(m => { if (!esIng(m) && (tot || yOf(m) === anyo)) o[m.type] = (o[m.type] || 0) + num(m.amount); });
       Object.keys(o).sort((a, b) => o[b] - o[a]).slice(0, 7).forEach(t => { if (o[t]) gastos.push({ casa: casa, t: t, v: money0(o[t]) }); }); });
-    const nMes = (i) => {
+    const nMes = (i) => { document.body.dataset.prop = U.prop;
       const t = el("mes-t"); if (!t) return; const I = (st.I.byMonth[anyo] || [])[i] || 0, G2 = (st.G.byMonth[anyo] || [])[i] || 0, futuro = anyo === YEAR_NOW && i > NOW.getMonth();
       t.textContent = MESES[i]; el("mes-d").innerHTML = '<div class="ing"><b>' + money0(I) + '</b>Ingresos</div><div class="gas"><b>' + money0(G2) + '</b>Gastos</div><div><b>' + money0(I - G2) + '</b>Balance</div>';
-      const c = ["madrid", "donostia"].filter(k => (U.prop === "todas" || U.prop === k) && pagos[k][i]).map(k => PROPS[k].label);
-      el("mes-n").textContent = c.length ? "Alquiler cobrado en " + c.join(" y ") + "." : futuro ? "Este mes aún no ha llegado." : "Ningún alquiler apuntado este mes.";
       document.querySelectorAll(".tira button").forEach((b, j) => b.classList.toggle("on", j === i)); };
     Escena.pinta({ prop: vistaAct() === "viviendas" ? U.vprop : U.prop, vista: vistaAct(), pagos, gastos, gestor: nMes, elige: (k) => { if (vistaAct() !== "resumen") return; act("prop", { p: U.prop === k ? "todas" : k }); } });
     const mIni = _mesSel != null ? _mesSel : anyo === YEAR_NOW ? NOW.getMonth() : 11; Escena.ok ? Escena.mes(mIni) : nMes(mIni); document.body.classList.toggle("osc", vistaAct() === "resumen"); document.documentElement.classList.toggle("encaje", vistaAct() === "resumen");
@@ -154,6 +152,17 @@ function repartoHTML(B, kind) {
     '<div class="rep-barra">' + filas.map((f, i) => '<i style="flex:' + f[1] + ';background:' + tonos[i % tonos.length] + '" title="' + esc(f[0]) + ': ' + money0(f[1]) + '"></i>').join("") + '</div><div class="rep-filas">';
   filas.forEach((f, i) => { h += '<div class="rep-f"><div class="rep-n"><i style="background:' + tonos[i % tonos.length] + '"></i>' + esc(f[0]) + '</div><b>' + money0(f[1]) + '</b><span>' + Math.round(pct(f[1])) + '%</span>' +
     '<div class="rep-t"><u style="width:' + (f[1] / mx * 100).toFixed(1) + '%;background:' + tonos[i % tonos.length] + '"></u></div></div>'; });
+  return h + '</div></div>';
+}
+function roscoHTML(B, kind) {
+  const tonos = kind === "ingreso" ? ["#0B7F50", "#34A877", "#74C9A3", "#A6DDC4", "#075A39", "#CDEDE0"] : ["#C9303F", "#E46A74", "#F0A0A6", "#8E1F2B", "#D9515E", "#F6CDD1"];
+  const tot = B.grand || 0, filas = B.types.map(t => [t, B.rowTotals[t] || 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  if (!tot || !filas.length) return '<div class="rep-vacio">Sin ' + (kind === "ingreso" ? "ingresos" : "gastos") + ' todavía</div>';
+  const R = 46, C = 2 * Math.PI * R, hueco = filas.length > 1 ? 1.6 : 0; let ac = 0, arcos = "";
+  filas.forEach((f, i) => { const l = f[1] / tot * C, d = Math.max(.01, l - hueco); arcos += '<circle r="' + R + '" cx="60" cy="60" fill="none" stroke="' + tonos[i % tonos.length] + '" stroke-width="11" stroke-dasharray="' + d.toFixed(2) + ' ' + (C - d).toFixed(2) + '" stroke-dashoffset="' + (-ac).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + esc(f[0]) + ': ' + money0(f[1]) + '</title></circle>'; ac += l; });
+  let h = '<div class="ros ' + kind + '"><div class="ros-g"><svg viewBox="0 0 120 120" aria-hidden="true"><circle r="' + R + '" cx="60" cy="60" fill="none" stroke="var(--surface2)" stroke-width="11"/>' + arcos + '</svg>' +
+    '<div class="ros-c"><b>' + money0(tot) + '</b><span>' + (kind === "ingreso" ? "ingresos" : "gastos") + '</span></div></div><div class="ros-l">';
+  filas.forEach((f, i) => { h += '<div class="ros-f"><i style="background:' + tonos[i % tonos.length] + '"></i><span>' + esc(f[0]) + '</span><b>' + money0(f[1]) + '</b><em>' + Math.round(f[1] / tot * 100) + '%</em></div>'; });
   return h + '</div></div>';
 }
 function mesesHTML(st, y) {

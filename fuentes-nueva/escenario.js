@@ -7,7 +7,7 @@
    ══════════════════════════════════════════════════════════════ */
 const Escena = (function () {
   const DIM = /*DATOS*/;
-  const RUTA = "img3/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const RUTA = "img4/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const NS = "http://www.w3.org/2000/svg", TAM = { pc: [2240, 1260], movil: [1080, 2340] };
   const raiz = nuevo("div"); raiz.id = "esce";
   raiz.innerHTML = '<div class="cua dia"><img alt=""><img alt=""><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><div class="des"></div><div class="cua noc"><canvas></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><div id="abi"></div>';
@@ -56,14 +56,15 @@ const Escena = (function () {
     const cj = document.getElementById("marcas"), ley = document.getElementById("gleg"); marcas = []; if (!cj) { abi.innerHTML = ""; abi.dataset.c = ""; return; }
     const una = D3.prop !== "todas", casas = una ? [D3.prop] : ["madrid", "donostia"], nm = AN < 760, tipos = []; D3.gastos.forEach(g => { if (tipos.indexOf(g.t) < 0) tipos.push(g.t); });
     cj.querySelectorAll(".marca").forEach(m => m.remove()); const svg = cj.querySelector("svg"); svg.innerHTML = ""; ley.innerHTML = "";
-    if (nm && tipos.length) { ley.className = "gleg c" + casas.length; if (!una) { const f = nuevo("div", "cab-l"); f.append(nuevo("i"), nuevo("span"), nuevo("b", "", "Madrid"), nuevo("b", "", "Donostia")); ley.append(f); }
-      tipos.forEach((t, i) => { const f = nuevo("div"); f.append(nuevo("i", "", i + 1), nuevo("span", "", t)); casas.forEach(c => { const g = D3.gastos.find(x => x.t === t && x.casa === c); f.append(nuevo("b", "", g ? g.v : "–")); }); ley.append(f); }); }
+    if (tipos.length) { ley.className = "gleg c" + casas.length; if (!una) { const f = nuevo("div", "cab-l"); f.append(nuevo("span"), nuevo("b", "", "Madrid"), nuevo("b", "", "Donostia")); ley.append(f); }
+      tipos.forEach((t, i) => { const f = nuevo("div"); f.append(nuevo("span", "", t)); casas.forEach(c => { const g = D3.gastos.find(x => x.t === t && x.casa === c); f.append(nuevo("b", "", g ? g.v : "–")); }); ley.append(f); }); }
     /* cajas */
     const vh = cj.clientHeight || innerHeight, R = 1300 / 900, caja = {}; let alto, y0, cx;
     if (nm) { const arriba = 150, abajo = vh - ley.offsetHeight - 104; alto = Math.min(abajo - arriba, AN * (una ? 1.02 : .66) * R); y0 = arriba + (abajo - arriba - alto) / 2; cx = una ? [.5] : [.27, .73]; }
     else { alto = Math.min(vh * .86, AN * (una ? .40 : .285) * R); y0 = (vh - alto) / 2 + 26; cx = una ? [.68] : [.545, .79]; }
     if (abi.dataset.c !== casas.join()) { abi.dataset.c = casas.join(); abi.innerHTML = ""; casas.forEach(k => { const b = nuevo("div", "bloq"); DIM.x[k].l.forEach((q, i) => { const m = nuevo("img"); m.alt = ""; m.decoding = "async"; m.src = RUTA + "x-" + k + "-" + (i + 1) + ".webp"; m.style.cssText = "left:" + q[0] + "%;top:" + q[1] + "%;width:" + q[2] + "%;height:" + q[3] + "%"; b.append(m); }); abi.append(b); }); }
     casas.forEach((k, i) => { const w = alto / R, x = cx[i] * AN - w / 2, b = abi.children[i]; caja[k] = [x, y0, w, alto]; b.style.cssText = "left:" + x.toFixed(1) + "px;top:" + y0.toFixed(1) + "px;width:" + w.toFixed(1) + "px;height:" + alto.toFixed(1) + "px"; [...b.children].forEach((m, j) => m.style.setProperty("--dy", (DIM.x[k].l[j][4] * alto / 100).toFixed(1) + "px")); });
+    return; /* sin números ni etiquetas: las cifras van juntas en la tabla */
     /* etiquetas */
     const cuenta = {}; D3.gastos.forEach(g => { const d = DIM.x[g.casa], b = caja[g.casa]; if (!b) return; let a = d.an[g.t]; if (!a) { cuenta[g.casa] = (cuenta[g.casa] || 0) + 1; a = d.li[(cuenta[g.casa] - 1) % 3]; } marcas.push({ g, casa: g.casa, x: b[0] + a[0] * b[2] / 100, y: b[1] + a[1] * b[3] / 100 }); });
     const el2 = (t, o) => { const e = document.createElementNS(NS, t); for (const k in o) e.setAttribute(k, o[k]); svg.append(e); return e; };

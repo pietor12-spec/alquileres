@@ -220,6 +220,8 @@ const Escena = (function () {
     for (let j = 0; j < 9; j++) { const t0 = j / 9, t1 = (j + .78) / 9, f = t => 1 - t * .55, y = t => H + .2 + .55 * Math.sin(t * Math.PI / 2) ** .7;
       b.pon(j % 3 === 2 ? "txuri" : "acero", planta([[y(t0), rx * .93 * f(t0), rz * .93 * f(t0), N], [y(t1), rx * .93 * f(t1), rz * .93 * f(t1), N]], 80, 1, 1, false)); }
     b.pon("txuri", planta([[H + .73, rx * .41, rz * .38, 5], [H + .75, rx * .4, rz * .37, 5]], 60));
+    { const c = document.createElement("canvas"); c.width = 2048; c.height = 160; const x = c.getContext("2d"); x.fillStyle = "#2A303C"; x.font = "700 118px Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ESTADIO SANTIAGO BERNABÉU", 1024, 84);
+      const t = new T.CanvasTexture(c); t.anisotropy = 8; const L = new T.Mesh(new T.PlaneGeometry(9.2, .78), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); L.position.set(0, H * .6, rz * 1.06 + .12); L.name = "letrero"; b.g.add(L); }
     FM.lm.estadio = b.fin(); 
     /* torres KIO */
     const kio = grupo(), hk = 10; [-1, 1].forEach(k => { const L = -k * hk * .268, X0 = k * 5.2; kio.pon("torreO", inclina(uvMundo(new T.BoxGeometry(2.7, hk, 2.7, 1, 12, 1).translate(0, hk / 2, 0), .24), L, hk).translate(X0, 0, 0)); [-1.36, 1.36].forEach(q => kio.pon("acero", inclina(caja(.12, hk, .12, q, 0, 1.38), L, hk).translate(X0, 0, 0))); kio.pon("rojizo", inclina(caja(.16, hk, .06, 0, 0, 1.39), L, hk).translate(X0, 0, 0)); kio.pon("acero", caja(2.9, .16, 2.9, X0 + L, hk, 0)); });
