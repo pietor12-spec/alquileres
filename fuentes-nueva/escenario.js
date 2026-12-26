@@ -7,7 +7,7 @@
    ══════════════════════════════════════════════════════════════ */
 const Escena = (function () {
   const DIM = /*DATOS*/;
-  const RUTA = "img9/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const RUTA = "img10/", nuevo = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const NS = "http://www.w3.org/2000/svg", TAM = { pc: [2240, 1260], movil: [1080, 2340] };
   const raiz = nuevo("div"); raiz.id = "esce";
   raiz.innerHTML = '<div class="cua dia"><img alt=""><img alt=""><video muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><div class="des"></div><div class="cua noc"><canvas></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><div id="abi"></div>';

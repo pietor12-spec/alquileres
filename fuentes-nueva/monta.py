@@ -47,8 +47,8 @@ os.makedirs(SAL,exist_ok=True); open(SAL+'index.html','w').write(s);
 print(len(s))
 
 w=open('../sw.js').read()
-w=w.replace('"alquileres-v3"','"alquileres-3d-v12"').replace('"icons/','"../icons/').replace('  /* siempre se pregunta','  if (url.pathname.endsWith(".mp4")) return; // los vídeos los gestiona el navegador\n  /* los dibujos no cambian: se guardan y no se vuelven a pedir */\n  if (url.pathname.includes("/nueva/img9/")) {\n    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));\n    return;\n  }\n  /* siempre se pregunta').replace('k !== CACHE)','k !== CACHE && k.startsWith("alquileres-3d-"))')
-assert 'startsWith' in w and '/nueva/img9/' in w; open(SAL+'sw.js','w').write(w)
+w=w.replace('"alquileres-v3"','"alquileres-3d-v13"').replace('"icons/','"../icons/').replace('  /* siempre se pregunta','  if (url.pathname.endsWith(".mp4")) return; // los vídeos los gestiona el navegador\n  /* los dibujos no cambian: se guardan y no se vuelven a pedir */\n  if (url.pathname.includes("/nueva/img10/")) {\n    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));\n    return;\n  }\n  /* siempre se pregunta').replace('k !== CACHE)','k !== CACHE && k.startsWith("alquileres-3d-"))')
+assert 'startsWith' in w and '/nueva/img10/' in w; open(SAL+'sw.js','w').write(w)
 j=json.load(open('../manifest.webmanifest')); j.update(name='Alquileres 3D',short_name='Alquileres 3D',background_color='#E6EAF1',theme_color='#E6EAF1')
 for i in j.get('icons',[])+j.get('screenshots',[]): i['src']='../'+i['src'].lstrip('./')
 print([k for k in j], json.dumps(j.get('shortcuts'))[:300]); json.dump(j,open(SAL+'manifest.webmanifest','w'),ensure_ascii=False,indent=2)
