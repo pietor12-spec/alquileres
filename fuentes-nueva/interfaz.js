@@ -39,13 +39,13 @@ function initApp() {
     const act = fijosOf(U.prop).filter(f => f.active);
     const max = Math.max.apply(null, (st.I.byMonth[anyo] || [0]).concat(st.G.byMonth[anyo] || [0])) || 1;
     let h = '<section class="esc s-hero" data-esc="hero"><div class="fijo-e"><h1 class="vh" style="position:absolute;clip-path:inset(50%)">Resumen de ' + quien + '</h1><div class="txt">' +
-      '<div class="tarj osc"><div class="lead">' + (MOBILE ? "Balance" : "Balance de " + quien) + navAnyoHTML(st, tot ? "total" : "anyo", anyo).replace('class="anav"', 'class="anav" style="margin-left:10px"') + '</div>' +
+      '<div class="tarj clara"><div class="lead">' + "Balance" + navAnyoHTML(st, tot ? "total" : "anyo", anyo).replace('class="anav"', 'class="anav" style="margin-left:10px"') + '</div>' +
       '<button class="balance" data-act="colM-toggle" title="Cambiar entre año y total" aria-label="Balance ' + money0(ing - gas) + '. Cambiar entre año y total">' + eurG(ing - gas) + '</button>' +
       '<div class="abajo"><div class="par"><div class="ing"><b>' + money0(ing) + '</b>Ingresos</div><div class="gas"><b>' + money0(gas) + '</b>Gastos</div>' +
       (MOBILE ? '<button class="bt2" data-act="ir" data-s="cuentas">Cuentas</button>' : '') + '</div>' +
       '<div class="acc-h"><button class="mas" data-act="ir" data-s="cuentas">Ver cuentas</button><button class="bt2" data-act="ir" data-s="meses">Mes a mes</button></div></div></div></div></div></section>';
     if (st.G.types.length) h += '<section class="esc" data-esc="gastos"><div class="fijo-e"><div class="txt" id="gtxt" style="' + (MOBILE ? '' : (U.prop === "todas" ? 'width:min(25vw,380px)' : 'width:min(33vw,480px)')) + '">' +
-      '<div class="tarj osc"><div class="lead g-lab">Gastos</div><h2 class="titular g-anyo">' + (tot ? 'Total' : anyo) + '</h2><div class="g-cifra">' + money0(gas) + '</div></div></div>' +
+      '<div class="tarj clara"><div class="lead g-lab">Gastos</div><h2 class="titular g-anyo">' + (tot ? 'Total' : anyo) + '</h2><div class="g-cifra">' + money0(gas) + '</div></div></div>' +
       '<div id="marcas" style="position:absolute;inset:0"><svg class="hilos"></svg><div id="gleg" class="gleg"></div></div></div></section>';
     h += '<section class="esc" data-esc="meses"><div class="fijo-e noct"><div class="txt"><div class="tarj osc"><div class="lead m-lab">Ingresos</div><h2 class="titular m-mes" id="mes-t">Enero</h2>' +
       '<div class="mesdat" id="mes-d"></div></div></div><div class="tira">' +

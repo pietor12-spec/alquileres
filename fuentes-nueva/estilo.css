@@ -367,7 +367,7 @@ body[data-mom=meses] #cielo{background:#0E1638}
 .ros-f{display:grid;grid-template-columns:12px minmax(0,1fr) auto 34px;gap:7px;align-items:center;font-size:14.5px}
 .ros-f i{width:12px;height:12px;border-radius:4px}.ros-f span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ros-f b{font-variant-numeric:tabular-nums;white-space:nowrap}.ros-f em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
 .rep-vacio{color:var(--muted);padding:20px 0;text-align:center}
-.donas .chart-head{justify-content:flex-start}
+.donas .chart-head{justify-content:flex-start !important}
 /* por meses */
 .gm{position:relative;display:flex;flex:1;min-height:190px;padding-left:58px;margin-bottom:8px}
 .gm-ejes{position:absolute;left:0;top:0;bottom:22px;width:100%;pointer-events:none}
@@ -448,13 +448,44 @@ body[data-prop=todas].osc #velo{background:none}
   body[data-prop=madrid] .esc[data-esc=meses] .txt,body[data-prop=donostia] .esc[data-esc=meses] .txt{top:30vh}
 }
 /* cuentas: títulos y leyendas centrados */
-.hoja .chart-head{justify-content:center !important;position:relative;text-align:center}
-.hoja .chart-head .yearnav{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .mes-cifras,.ga-ley{justify-content:center}
 @media(max-width:760px){
   .s-hero .tarj.osc{display:block;padding:14px 18px 16px;border-radius:24px}
   .esc[data-esc=gastos] .txt{top:calc(var(--sat) + 80px)}
   .esc[data-esc=gastos] .tarj.osc{display:block;padding:12px 18px 16px}
   .titular.g-anyo{font-size:min(11vw,46px)}.g-lab{font-size:19px}.g-cifra{font-size:min(10vw,42px);margin-top:6px}
-  .hoja .chart-head .yearnav{position:static;transform:none;margin-left:auto}.hoja .chart-head:has(.yearnav){justify-content:space-between !important}
+}
+
+/* ══ v9: las tres tarjetas iguales y más claras, integradas en el fondo ══ */
+.tarj.clara,.tarj.osc{box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:6px;width:clamp(360px,30vw,460px);height:clamp(280px,37vh,330px);padding:20px 26px;border-radius:26px;pointer-events:auto}
+.tarj.clara{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 16px 44px -22px rgba(11,18,48,.35),inset 0 0 0 1px rgba(255,255,255,.75);color:var(--text)}
+.tarj.osc{background:rgba(120,140,215,.16);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 16px 44px -22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.22);color:#fff}
+.tarj .lead,.g-lab,.m-lab{font-size:clamp(18px,1.6vw,24px);display:flex;align-items:center;flex-wrap:nowrap;gap:6px;white-space:nowrap}
+.titular.m-mes,.titular.g-anyo,.s-hero .tarj .balance{font-size:clamp(46px,4.4vw,76px);line-height:1;margin:0}
+.s-hero .tarj .balance{text-align:left;width:auto}
+/* resumen, tarjeta clara */
+.s-hero .tarj.clara,body.osc .s-hero .tarj.clara{color:var(--text)}
+.s-hero .tarj.clara .par,body.osc .s-hero .tarj.clara .par{padding-top:8px;border-top:1px solid rgba(11,18,48,.12);gap:8px 28px}
+.s-hero .tarj.clara .par div,body.osc .s-hero .tarj.clara .par div,body[data-prop=todas].osc .s-hero .tarj.clara .par div{color:var(--muted);font-size:14.5px}
+.s-hero .tarj.clara .par b{font-size:clamp(22px,1.9vw,30px)}
+.s-hero .tarj.clara .par .ing b,body.osc .s-hero .tarj.clara .par .ing b,body[data-prop=todas].osc .s-hero .tarj.clara .par .ing b{color:var(--green)}
+.s-hero .tarj.clara .par .gas b,body.osc .s-hero .tarj.clara .par .gas b,body[data-prop=todas].osc .s-hero .tarj.clara .par .gas b{color:var(--red)}
+.s-hero .tarj.clara .balance{color:var(--text)}
+.s-hero .tarj.clara .bt2,body.osc .s-hero .tarj.clara .bt2,body[data-prop=todas].osc .s-hero .tarj.clara .bt2{color:var(--text);background:transparent}
+.s-hero .tarj.clara .anav-b{box-shadow:inset 0 0 0 1.5px var(--linea);color:var(--text)}
+.s-hero .tarj .acc-h{margin-top:0}.s-hero .tarj .acc-h .mas,.s-hero .tarj .acc-h .bt2{min-height:40px;padding:0 18px;font-size:14.5px}
+.s-hero .tarj .abajo{display:flex;flex-direction:column;gap:10px}
+/* gastos, tarjeta clara */
+.esc[data-esc=gastos] .g-lab{color:var(--muted)}.titular.g-anyo{color:var(--text)}
+.g-cifra{color:var(--red);font-size:clamp(30px,2.8vw,46px);margin-top:0}
+/* mes a mes, tarjeta clara de noche */
+.m-lab{color:#D5DCF2}.tarj.osc .mesdat{margin-top:0;gap:6px 28px}.tarj.osc .mesdat b{font-size:clamp(22px,1.9vw,30px)}.tarj.osc .mesdat div{font-size:14.5px}
+@media(min-width:761px){.gleg{bottom:clamp(60px,13vh,130px)}}
+@media(max-width:760px){
+  .tarj.clara,.tarj.osc,.s-hero .tarj.clara,.esc[data-esc=gastos] .tarj.clara{width:100%;height:192px;padding:14px 18px 16px;border-radius:24px;display:flex}
+  .titular.m-mes,.titular.g-anyo,.s-hero .tarj .balance{font-size:min(13vw,54px)}
+  .s-hero .tarj .balance{text-align:center}
+  .s-hero .tarj.clara .par b,.tarj.osc .mesdat b{font-size:22px}
+  .g-cifra{font-size:min(9vw,36px)}
+  .gleg{bottom:calc(var(--sab) + 108px)}
 }
