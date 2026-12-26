@@ -55,7 +55,7 @@ function initApp() {
 
     /* la hoja: todas las cuentas, igual que en la app de siempre */
     const ys = st.years.length ? st.years : [YEAR_NOW], iy = Math.max(0, ys.indexOf(U.mesAnyo) >= 0 ? ys.indexOf(U.mesAnyo) : ys.length - 1), ay = ys[iy];
-    h += '<section class="hoja" id="cuentas"><div class="anc"><div class="cab"><h2>Cuentas</h2><p>' + esc(PROPS[U.prop].full) + ', sin contar la comunidad</p></div>' +
+    h += '<section class="hoja" id="cuentas"><div class="anc"><div class="cab"><h2>Cuentas</h2><p>' + esc(PROPS[U.prop].full) + ', sin contar la comunidad</p><button class="osc-btn" data-act="cuentas-osc" aria-pressed="' + document.body.classList.contains("c-osc") + '">' + (document.body.classList.contains("c-osc") ? "☀️ Modo claro" : "🌙 Modo oscuro") + '</button></div>' +
       '<div class="tres"><div class="chart-card"><div class="chart-head"><div class="chart-title">Ingresos, gastos y balance</div></div><div class="wrapx">' + (MOBILE ? balanceHTML(st, tot ? "total" : "anyo", anyo) : balanceHTML(st)) + '</div></div>' +
       '<div class="donas"><div class="chart-card"><div class="chart-head"><div class="chart-title">De dónde viene</div></div>' + roscoHTML(st.I, "ingreso") + '</div>' +
       '<div class="chart-card"><div class="chart-head"><div class="chart-title">En qué se va</div></div>' + roscoHTML(st.G, "gasto") + '</div></div>' +
@@ -177,6 +177,9 @@ function anyosHTML(st) {
   ys.forEach((y, k) => { h += '<div class="ga-y"><div class="ga-bs">' + ["ing", "gas", "bal"].map((c, j) => '<div class="ga-b ' + c + '"><em>' + money0(vals[k][j]) + '</em><u style="height:' + (Math.max(0, vals[k][j]) / mx * 100).toFixed(1) + '%"></u></div>').join("") + '</div><span>' + y + '</span></div>'; });
   return h + '</div>';
 }
+/* modo oscuro: solo cambia la hoja de cuentas; se recuerda en este aparato */
+try { if (localStorage.getItem("alq:cuentas-osc") === "1") document.body.classList.add("c-osc"); } catch (e) {}
+function cuentasOscuras() { const on = !document.body.classList.contains("c-osc"); document.body.classList.toggle("c-osc", on); try { localStorage.setItem("alq:cuentas-osc", on ? "1" : "0"); } catch (e) {} repaint(); }
 /* desplazamientos dentro del resumen */
 function irA(s) { const e = el(s) || document.querySelector('[data-esc="' + s + '"]'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 0, behavior: "smooth" }); }
 function irMes(i) { _mesSel = i; if (Escena.ok) Escena.mes(i); }

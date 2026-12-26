@@ -615,6 +615,21 @@ body.osc #velo,body[data-mom=hero] #velo{opacity:1}
   body[data-prop=todas] .esc[data-esc=meses] .txt{top:19vh}
   .gleg{left:max(14px,calc(var(--lado) - 1vw));bottom:clamp(80px,17vh,170px)}
 }
+
+/* ══ modo oscuro de la hoja de cuentas ══ */
+.hoja .cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.hoja .cab p{margin-left:auto}
+.osc-btn{padding:6px 14px;border-radius:99px;font-size:13.5px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--linea);color:var(--text);background:transparent}
+body.c-osc .hoja{--text:#EEF1F8;--muted:#9AA6C8;--surface:#141C3D;--surface2:#1C2550;--surface3:#26305E;--border:#2C3768;--linea:#3A4680;--papel:#141C3D;background:#0B1230;color:var(--text)}
+body.c-osc .hoja .chart-card{background:#141C3D;box-shadow:none;border-color:#26305E;color:var(--text)}
+body.c-osc .hoja h2,body.c-osc .hoja .chart-title{color:#fff}
+body.c-osc .hoja .mx td,body.c-osc .hoja .mx th{color:var(--text);border-color:#26305E}
+body.c-osc .hoja .mx tr.sec.ing td,body.c-osc .hoja .ga-b.ing em,body.c-osc .hoja .rep.ingreso .rep-tot b,body.c-osc .hoja .ros.ingreso .ros-c b{color:#5FD8A0}
+body.c-osc .hoja .mx tr.sec.gas td,body.c-osc .hoja .ga-b.gas em,body.c-osc .hoja .ros.gasto .ros-c b{color:#FF8A93}
+body.c-osc .hoja .ga-b.bal em{color:#8FB0FF}
+body.c-osc .hoja .yearnav button,body.c-osc .hoja .anav-b{color:#fff;box-shadow:inset 0 0 0 1.5px #3A4680}
+body.c-osc .hoja .osc-btn{background:#fff;color:#0B1230;box-shadow:none}
+@media(max-width:760px){.hoja .cab p{display:none}.osc-btn{margin-left:auto}}
+body.c-osc .hoja .mx tr.sum.ing td{color:#5FD8A0}body.c-osc .hoja .mx tr.sum.gas td{color:#FF8A93}body.c-osc .hoja .mx tr.sum.bal td{color:#8FB0FF}body.c-osc .hoja .mx tr.sub td{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2134,7 +2149,7 @@ function initApp() {
 
     /* la hoja: todas las cuentas, igual que en la app de siempre */
     const ys = st.years.length ? st.years : [YEAR_NOW], iy = Math.max(0, ys.indexOf(U.mesAnyo) >= 0 ? ys.indexOf(U.mesAnyo) : ys.length - 1), ay = ys[iy];
-    h += '<section class="hoja" id="cuentas"><div class="anc"><div class="cab"><h2>Cuentas</h2><p>' + esc(PROPS[U.prop].full) + ', sin contar la comunidad</p></div>' +
+    h += '<section class="hoja" id="cuentas"><div class="anc"><div class="cab"><h2>Cuentas</h2><p>' + esc(PROPS[U.prop].full) + ', sin contar la comunidad</p><button class="osc-btn" data-act="cuentas-osc" aria-pressed="' + document.body.classList.contains("c-osc") + '">' + (document.body.classList.contains("c-osc") ? "☀️ Modo claro" : "🌙 Modo oscuro") + '</button></div>' +
       '<div class="tres"><div class="chart-card"><div class="chart-head"><div class="chart-title">Ingresos, gastos y balance</div></div><div class="wrapx">' + (MOBILE ? balanceHTML(st, tot ? "total" : "anyo", anyo) : balanceHTML(st)) + '</div></div>' +
       '<div class="donas"><div class="chart-card"><div class="chart-head"><div class="chart-title">De dónde viene</div></div>' + roscoHTML(st.I, "ingreso") + '</div>' +
       '<div class="chart-card"><div class="chart-head"><div class="chart-title">En qué se va</div></div>' + roscoHTML(st.G, "gasto") + '</div></div>' +
@@ -2256,6 +2271,9 @@ function anyosHTML(st) {
   ys.forEach((y, k) => { h += '<div class="ga-y"><div class="ga-bs">' + ["ing", "gas", "bal"].map((c, j) => '<div class="ga-b ' + c + '"><em>' + money0(vals[k][j]) + '</em><u style="height:' + (Math.max(0, vals[k][j]) / mx * 100).toFixed(1) + '%"></u></div>').join("") + '</div><span>' + y + '</span></div>'; });
   return h + '</div>';
 }
+/* modo oscuro: solo cambia la hoja de cuentas; se recuerda en este aparato */
+try { if (localStorage.getItem("alq:cuentas-osc") === "1") document.body.classList.add("c-osc"); } catch (e) {}
+function cuentasOscuras() { const on = !document.body.classList.contains("c-osc"); document.body.classList.toggle("c-osc", on); try { localStorage.setItem("alq:cuentas-osc", on ? "1" : "0"); } catch (e) {} repaint(); }
 /* desplazamientos dentro del resumen */
 function irA(s) { const e = el(s) || document.querySelector('[data-esc="' + s + '"]'); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 0, behavior: "smooth" }); }
 function irMes(i) { _mesSel = i; if (Escena.ok) Escena.mes(i); }
@@ -2295,6 +2313,7 @@ function act(a, ds) {
     case "fullscreen": pantallaCompleta(); break;
     case "ir": irA(ds.s); break;
     case "ir-mes": irMes(Number(ds.i)); break;
+    case "cuentas-osc": cuentasOscuras(); break;
     case "pmenu-datos": pmenu(false); abrirDatos(); break;
     case "pmenu-instalar": pmenu(false); instalarDesdeMenu(); break;
     case "view-m": pmenu(false); U.view = ds.v; saveLocal(); repaint(); window.scrollTo(0, 0); break;

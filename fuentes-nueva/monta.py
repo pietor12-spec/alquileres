@@ -1,7 +1,7 @@
 """Monta nueva/index.html: motor de la app original + interfaz nueva."""
 import re,os,shutil,json,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__))); SAL='../nueva/'
-s=open('../index.html').read(); css=open('estilo.css').read(); esc=open('escenario.js').read().replace('/*DATOS*/',open('datos-img.json').read()); ui=open('interfaz.js').read()
+s=open('motor.html').read(); css=open('estilo.css').read(); esc=open('escenario.js').read().replace('/*DATOS*/',open('datos-img.json').read()); ui=open('interfaz.js').read()
 def r(a,b,n=1):
     global s
     c=s.count(a)
@@ -35,7 +35,7 @@ corta('  const st = document.createElement("style");\n  st.textContent = MOBILE'
 r('  if (MOBILE) initMobile(); else initDesktop();','''  initApp();
   const abrir = () => { if (Escena.ok) Escena.arranca(); carga.classList.add("out"); setTimeout(() => carga.remove(), 550); };
   Promise.race([Promise.all([document.fonts.ready, Escena.lista]), new Promise(r => setTimeout(r, 4000))]).then(() => requestAnimationFrame(abrir));''')
-r('    case "fullscreen": pantallaCompleta(); break;','    case "fullscreen": pantallaCompleta(); break;\n    case "ir": irA(ds.s); break;\n    case "ir-mes": irMes(Number(ds.i)); break;')
+r('    case "fullscreen": pantallaCompleta(); break;','    case "fullscreen": pantallaCompleta(); break;\n    case "ir": irA(ds.s); break;\n    case "ir-mes": irMes(Number(ds.i)); break;\n    case "cuentas-osc": cuentasOscuras(); break;')
 # el menú lateral ya no existe: las vistas van en la cabecera
 r('if (b) { const r = b.getBoundingClientRect(); m.style.left = r.left + "px"; m.style.top = (r.bottom + 8) + "px"; }','')
 r('b.innerHTML = \'<i></i>\' +','b.innerHTML = b.closest(".logo") ? "<i></i>" : \'<i></i>\' +')
@@ -46,9 +46,37 @@ k=s.rindex('</body>'); s=s[:k]+'<script>\n'+open('rueda.js').read()+'</script>\n
 os.makedirs(SAL,exist_ok=True); open(SAL+'index.html','w').write(s); 
 print(len(s))
 
-w=open('../sw.js').read()
+w=open('motor-sw.js').read()
 w=w.replace('"alquileres-v3"','"alquileres-3d-v13"').replace('"icons/','"../icons/').replace('  /* siempre se pregunta','  if (url.pathname.endsWith(".mp4")) return; // los vídeos los gestiona el navegador\n  /* los dibujos no cambian: se guardan y no se vuelven a pedir */\n  if (url.pathname.includes("/nueva/img10/")) {\n    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));\n    return;\n  }\n  /* siempre se pregunta').replace('k !== CACHE)','k !== CACHE && k.startsWith("alquileres-3d-"))')
 assert 'startsWith' in w and '/nueva/img10/' in w; open(SAL+'sw.js','w').write(w)
-j=json.load(open('../manifest.webmanifest')); j.update(name='Alquileres 3D',short_name='Alquileres 3D',background_color='#E6EAF1',theme_color='#E6EAF1')
+j=json.load(open('motor-manifest.webmanifest')); j.update(name='Alquileres 3D',short_name='Alquileres 3D',background_color='#E6EAF1',theme_color='#E6EAF1')
 for i in j.get('icons',[])+j.get('screenshots',[]): i['src']='../'+i['src'].lstrip('./')
 print([k for k in j], json.dumps(j.get('shortcuts'))[:300]); json.dump(j,open(SAL+'manifest.webmanifest','w'),ensure_ascii=False,indent=2)
+
+# ── la versión nueva también en la dirección principal (raíz); la antigua queda en ../antigua/ ──
+import re as _re
+raiz=s.replace('"../icons/','"icons/').replace("'../icons/","'icons/").replace('href="../icons/','href="icons/')
+raiz=raiz.replace('src="../icons/','src="icons/')
+raiz=_re.sub(r'const RUTA = "(img\d+/)"', r'const RUTA = "nueva/\1"', raiz)
+assert 'const RUTA = "nueva/img' in raiz
+raiz=raiz.replace('const u = "vid/" + puesta','const u = "nueva/vid/" + puesta'); assert '"nueva/vid/" + puesta' in raiz
+raiz=raiz.replace('pietor12-spec.github.io/alquileres/nueva/"','pietor12-spec.github.io/alquileres/"').replace('pietor12-spec.github.io/alquileres/nueva</b>','pietor12-spec.github.io/alquileres</b>')
+assert '../icons/' not in raiz, 'quedan rutas ../icons/'
+open('../index.html','w').write(raiz)
+w2=open('motor-sw.js').read()
+w2=w2.replace('"alquileres-v3"','"alquileres-v4"').replace('  /* siempre se pregunta','  if (url.pathname.endsWith(".mp4")) return;\n  if (url.pathname.includes("/nueva/img")) {\n    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));\n    return;\n  }\n  /* siempre se pregunta').replace('k !== CACHE)','k !== CACHE && /^alquileres-v\\d/.test(k))')
+assert 'alquileres-v4' in w2 and '/nueva/img' in w2 and 'test(k)' in w2
+open('../sw.js','w').write(w2)
+j2=json.load(open('motor-manifest.webmanifest')); j2.update(name='Alquileres',short_name='Alquileres',background_color='#E6EAF1',theme_color='#E6EAF1')
+json.dump(j2,open('../manifest.webmanifest','w'),ensure_ascii=False,indent=2)
+# la antigua, tal cual, para volver si algo falla
+os.makedirs('../antigua',exist_ok=True)
+a=open('motor.html').read().replace('"icons/','"../icons/').replace('<title>Tracker de Alquileres</title>','<title>Alquileres (versión antigua)</title>')
+open('../antigua/index.html','w').write(a)
+wa=open('motor-sw.js').read().replace('"alquileres-v3"','"alquileres-antigua-v1"').replace('"icons/','"../icons/').replace('k !== CACHE)','k !== CACHE && k.startsWith("alquileres-antigua"))')
+assert 'alquileres-antigua-v1' in wa and 'startsWith("alquileres-antigua")' in wa
+open('../antigua/sw.js','w').write(wa)
+ja=json.load(open('motor-manifest.webmanifest')); ja.update(name='Alquileres (antigua)',short_name='Alq. antigua')
+for i in ja.get('icons',[]): i['src']='../'+i['src']
+json.dump(ja,open('../antigua/manifest.webmanifest','w'),ensure_ascii=False,indent=2)
+print('raiz y antigua listas')
