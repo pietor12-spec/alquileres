@@ -620,3 +620,31 @@ body.c-osc .hoja .mx tr.sum.ing td{color:#5FD8A0}body.c-osc .hoja .mx tr.sum.gas
   .m-lab{font-size:18px}
   body[data-mom=meses] #velo{opacity:1;background:linear-gradient(180deg,rgba(7,11,34,.88) 0,rgba(7,11,34,.62) 24%,rgba(7,11,34,0) 40%,rgba(7,11,34,0) 62%,rgba(7,11,34,.88) 80%)}
 }
+
+/* ══ v18: un selector de año igual en resumen, gastos, ingresos y cuentas ══ */
+.sel-a{display:inline-flex;max-width:100%;padding:3px;border-radius:99px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1.5px rgba(11,18,48,.16);pointer-events:auto}
+.sel-a>div{display:flex;overflow-x:auto;scrollbar-width:none;max-width:228px}
+.sel-a button{flex:none;min-height:36px;padding:0 15px;border-radius:99px;font:700 15px/1 var(--txt);color:#3C4663;letter-spacing:0}
+.sel-a button.on{background:#0B1230;color:#fff}
+.lead .sel-a{margin-left:12px}
+.esc[data-esc=gastos] .sel-a{margin-bottom:12px}
+.esc[data-esc=meses] .sel-a,body.c-osc .hoja .sel-a{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.esc[data-esc=meses] .sel-a button,body.c-osc .hoja .sel-a button{color:#D5DCF2}
+.esc[data-esc=meses] .sel-a button.on,body.c-osc .hoja .sel-a button.on{background:#fff;color:#0B1230}
+.esc[data-esc=meses] .m-lab{justify-content:space-between}
+.m-tot{margin:4px 0 0;align-self:flex-start;min-height:32px}.m-tot.oculto{visibility:hidden}
+.hoja .cab{align-items:center}
+@media(min-width:761px){.esc[data-esc=meses] .tarj.osc{height:auto;min-height:clamp(208px,27vh,254px);width:clamp(350px,27vw,420px)}}
+@media(max-width:760px){.sel-a>div{max-width:42vw}.sel-a button{min-height:38px;padding:0 13px}.hoja .cab .sel-a{order:3}.esc[data-esc=meses] .m-lab{justify-content:flex-start}}
+/* de noche, en el ordenador, el velo es oscuro: el claro tapaba enero y febrero */
+@media(min-width:761px){body[data-prop][data-mom=meses] #velo{background:linear-gradient(0deg,rgba(7,11,34,.8) 0,rgba(7,11,34,.35) 26%,rgba(7,11,34,0) 46%)}}
+
+/* selector compacto, desde tres años */
+.sel-a.corto{align-items:center}.sel-a.corto .fl{width:34px;padding:0 0 3px;font-size:22px}.sel-a .fl:disabled{opacity:.28}
+.sel-a.corto button[data-y]:not(.fl):not([data-y=total]){width:88px}
+.sel-a label{position:relative;display:block;width:88px;border-radius:99px;background:#0B1230;color:#fff}
+.sel-a label::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.sel-a select{appearance:none;-webkit-appearance:none;border:0;background:none;color:inherit;width:100%;min-height:36px;padding:0 24px 0 14px;font:700 16px/1 var(--txt);cursor:pointer;border-radius:99px}
+.sel-a option{color:#0B1230;background:#fff}
+.esc[data-esc=meses] .sel-a label,body.c-osc .hoja .sel-a label{background:#fff;color:#0B1230}
+.ga-y:nth-child(3):last-child .ga-b em,.ga:has(.ga-y:nth-child(3)) .ga-b em{font-size:10.5px;letter-spacing:-.03em}

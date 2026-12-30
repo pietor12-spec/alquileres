@@ -35,7 +35,7 @@ corta('  const st = document.createElement("style");\n  st.textContent = MOBILE'
 r('  if (MOBILE) initMobile(); else initDesktop();','''  initApp();
   const abrir = () => { if (Escena.ok) Escena.arranca(); carga.classList.add("out"); setTimeout(() => carga.remove(), 550); };
   Promise.race([Promise.all([document.fonts.ready, Escena.lista]), new Promise(r => setTimeout(r, 4000))]).then(() => requestAnimationFrame(abrir));''')
-r('    case "fullscreen": pantallaCompleta(); break;','    case "fullscreen": pantallaCompleta(); break;\n    case "ir": irA(ds.s); break;\n    case "ir-mes": irMes(Number(ds.i)); break;\n    case "cuentas-osc": cuentasOscuras(); break;')
+r('    case "fullscreen": pantallaCompleta(); break;','    case "fullscreen": pantallaCompleta(); break;\n    case "ir": irA(ds.s); break;\n    case "ir-mes": irMes(Number(ds.i)); break;\n    case "cuentas-osc": cuentasOscuras(); break;\n    case "anyoPick": if (ds.y === "total") U.colM = "total"; else { U.colM = "anyo"; U.anyoSel = Number(ds.y); } saveLocal(); repaint(); break;')
 # el menú lateral ya no existe: las vistas van en la cabecera
 r('if (b) { const r = b.getBoundingClientRect(); m.style.left = r.left + "px"; m.style.top = (r.bottom + 8) + "px"; }','')
 r('b.innerHTML = \'<i></i>\' +','b.innerHTML = b.closest(".logo") ? "<i></i>" : \'<i></i>\' +')
